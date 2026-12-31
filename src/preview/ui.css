@@ -7,7 +7,10 @@
 @source "../../examples/ui";
 @source "./";
 
+/* Примеры написаны для готового пакета, где у переменных приставка --iu-. */
 :root {
+  --iu-card: var(--card);
+  --iu-muted-foreground: var(--muted-foreground);
   --font-ui: "Onest Variable";
   --font-title: "Unbounded Variable";
 }

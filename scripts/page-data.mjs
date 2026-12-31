@@ -31,7 +31,7 @@ export function pageData(route, { platforms, snippets, pageOf, lib }) {
   const data = { code: {}, snippets: {}, api: {}, release };
   if (route.kind === "home" || route.kind === "missing") return data;
   const api = json("src/generated/api.json")[route.lib];
-  data.version = api.version;
+  data.version = release[route.lib] ?? api.version;
   const example = (id) => {
     data.code[id] = {};
     for (const p of platforms) {

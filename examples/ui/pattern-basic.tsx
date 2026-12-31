@@ -3,7 +3,7 @@ import { Street, Tiles, Waves } from "@innomart/ui";
 export default function Example() {
   return (
     <div className="grid gap-4">
-      <div className="overflow-hidden rounded-2xl bg-card">
+      <div className="overflow-hidden rounded-2xl bg-(--iu-card)">
         <Street className="h-[150px]" />
       </div>
       <div className="grid grid-cols-2 gap-4">

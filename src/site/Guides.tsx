@@ -1,6 +1,7 @@
-import { Badge, Callout, Card, CardBody, CardHeader } from "@innomart/ui";
+import { Badge, Card, CardBody, CardHeader } from "@innomart/ui";
 import * as React from "react";
 import { platforms } from "../content/platforms";
+import { varPrefix } from "../content/snippets";
 import { colors, shapes } from "../content/tokens";
 import type { PageData } from "./App";
 import { CodeBox, ExampleBlock, PlatformTabs, usePlatform } from "./Code";
@@ -42,7 +43,6 @@ function Install({ route, data }: { route: Guide; data: PageData }) {
   const s = data.snippets;
   const now = usePlatform();
   const platform = platforms.find((p) => p.id === now)!;
-  const inNpm = data.release[route.lib];
   return (
     <>
       <Head title={lib.name}>
@@ -64,29 +64,15 @@ function Install({ route, data }: { route: Guide; data: PageData }) {
             `${say(platform.about)}. The library is being written and cannot be installed yet. Instructions will appear here after the release.`,
           ])}
         />
-      ) : inNpm ? (
+      ) : (
         <>
           <Step title={say(["Поставьте пакет", "Install the package"])} text={say(["Нужен React 19.", "You need React 19."])}>
             <CodeBox code={s.npm} />
           </Step>
-          <Step title={say(["Подключите стили", "Add the styles"])} text={say(["Готовый файл подходит любому проекту: в нём все стили компонентов.", "The ready file suits any project: it holds all component styles."])}>
+          <Step title={say(["Подключите стили", "Add the styles"])} text={say(["Больше ничего настраивать не нужно: стили уже собраны, Tailwind не требуется.", "Nothing else to set up: the styles are already built and Tailwind is not needed."])}>
             <CodeBox code={s["css-file"]} />
-            <p className="max-w-[72ch]">{say(["В проекте на Tailwind CSS 4 вместо него подключите токены и поставьте tw-animate-css. Тогда цвета библиотеки станут классами: bg-card, text-brand.", "In a Tailwind CSS 4 project import the tokens instead and install tw-animate-css. The library colours then become classes: bg-card, text-brand."])}</p>
+            <p className="max-w-[72ch]">{say(["В проекте на Tailwind CSS 4 или с каскадными слоями возьмите вместо него styles.layer.css. Тогда классы Tailwind в className перекрывают стили библиотеки.", "In a project with Tailwind CSS 4 or cascade layers use styles.layer.css instead. Tailwind classes in className then override the library styles."])}</p>
             <CodeBox code={s["css-tailwind"]} />
-          </Step>
-        </>
-      ) : (
-        <>
-          <Callout tone="warning" title={say(["Пакета в npm ещё нет", "Not on npm yet"])}>
-            {say(["Пока библиотека ставится с GitHub и требует Tailwind CSS 4. После выпуска в npm здесь появится обычная команда.", "For now the library installs from GitHub and needs Tailwind CSS 4. The usual command will appear here after the npm release."])}
-          </Callout>
-          <Step title={say(["Поставьте с GitHub", "Install from GitHub"])} text={say(["Нужен React 19.", "You need React 19."])}>
-            <CodeBox code={s.github} />
-          </Step>
-          <Step title={say(["Подключите стили", "Add the styles"])} text={say(["Последняя строка показывает Tailwind, где лежат компоненты. Путь считается от вашего файла CSS.", "The last line tells Tailwind where the components are. The path is relative to your CSS file."])}>
-            <CodeBox code={s["css-github"]} />
-            <p>{say(["В Next.js добавьте пакет в transpilePackages: с GitHub он приходит исходниками.", "In Next.js add the package to transpilePackages: from GitHub it comes as source code."])}</p>
-            <CodeBox code={s["next-github"]} />
           </Step>
         </>
       )}
@@ -100,7 +86,7 @@ function Install({ route, data }: { route: Guide; data: PageData }) {
       <ExampleBlock lib={route.lib} example={{ id: route.lib === "ui" ? "first-screen" : "first-page", title: route.lib === "ui" ? ["Первый экран", "First screen"] : ["Первая страница", "First page"], wide: route.lib === "corporate-ui" }} code={data.code[route.lib === "ui" ? "first-screen" : "first-page"]} />
       {now === "react" && (
         <p className="px-2 text-[15px] text-muted-foreground">
-          {say(["Отступы и сетка в примерах заданы классами Tailwind. Без Tailwind задайте их своими стилями, сами компоненты от него не зависят.", "Spacing and grids in the examples use Tailwind classes. Without Tailwind write them in your own CSS, the components themselves do not depend on it."])}
+          {say(["Отступы и сетка в примерах заданы классами Tailwind. Без него задайте их своими стилями: компонентам он не нужен.", "Spacing and grids in the examples use Tailwind classes. Without it write them in your own CSS: the components do not need it."])}
         </p>
       )}
     </>
@@ -127,7 +113,7 @@ function Setup({ route, data }: { route: Guide; data: PageData }) {
         <p>{say(["Другому роутеру передайте свою ссылку. Адрес придёт в href.", "For another router pass your own link. The address arrives in href."])}</p>
         <CodeBox code={s["link-other"]} />
       </Step>
-      <Step title={say(["Свой цвет", "Your own colour"])} text={say(["Переопределите переменные после стилей библиотеки.", "Override the variables after the library styles."])}>
+      <Step title={say(["Свой цвет", "Your own colour"])} text={say(["Переопределите переменные после стилей библиотеки. Отдельному компоненту передайте className или style. Короткие классы внутри библиотеки меняются между версиями, не пишите по ним селекторы.", "Override the variables after the library styles. For a single component pass className or style. The short classes inside the library change between versions, so do not write selectors for them."])}>
         <CodeBox code={s.brand} />
       </Step>
     </>
@@ -159,7 +145,7 @@ function Tokens({ route, data }: { route: Guide; data: PageData }) {
               {g.rows.map(([name, about]) => (
                 <div key={name} className="grid items-center gap-x-5 gap-y-2 py-3 first:pt-0 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1fr)]">
                   <span className="min-w-0">
-                    <code className="block font-mono text-[14px] font-semibold">--{name}</code>
+                    <code className="block font-mono text-[14px] font-semibold">{varPrefix[route.lib]}{name}</code>
                     <span className="text-[15px] text-muted-foreground">{say(about)}</span>
                   </span>
                   {swatch(light[name], say(["Светлая", "Light"]))}
@@ -187,12 +173,18 @@ function Tokens({ route, data }: { route: Guide; data: PageData }) {
         <CardBody className="grid gap-5">
           <div>
             <p className="text-3xl leading-10" style={{ fontFamily: "var(--font-display)", fontWeight: route.lib === "ui" ? 600 : 400, letterSpacing: "-0.02em" }}>{say(["Заголовки и суммы", "Headings and totals"])}</p>
-            <p className="text-muted-foreground">{route.lib === "ui" ? say(["Unbounded 600, класс type-display", "Unbounded 600, class type-display"]) : say(["Unbounded 400, класс type-display", "Unbounded 400, class type-display"])}</p>
+            <p className="text-muted-foreground">{route.lib === "ui" ? "Unbounded 600" : "Unbounded 400"}</p>
           </div>
           <div>
             <p className="text-lg">{say(["Весь остальной текст, поля и кнопки", "All other text, inputs and buttons"])}</p>
             <p className="text-muted-foreground">{say(["Onest от 400 до 700", "Onest from 400 to 700"])}</p>
           </div>
+          {route.lib === "ui" && (
+            <div className="grid gap-3">
+              <p>{say(["Для своего заголовка возьмите titleFont:", "For your own heading use titleFont:"])}</p>
+              <CodeBox code={data.snippets["title-font"]} />
+            </div>
+          )}
           <p className="max-w-[72ch]">
             {say(["В Unbounded нет узбекских букв қ, ғ и ҳ. Поставьте lang=\"uz-Cyrl\" на страницу, и заголовки сами перейдут на Onest.", "Unbounded lacks the Uzbek Cyrillic letters қ, ғ and ҳ. Set lang=\"uz-Cyrl\" on the page and headings switch to Onest."])}
           </p>

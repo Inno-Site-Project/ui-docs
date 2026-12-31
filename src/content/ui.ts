@@ -206,7 +206,7 @@ export const pages: ComponentPage[] = [
     lead: ["Спрашивает перед действием, которое нельзя вернуть.", "Asks before an action that cannot be undone."],
     examples: [{ id: "confirm-basic", title: ["Пример", "Example"], height: 380 }],
     api: ["ConfirmDialog"],
-    notes: [["Для самых опасных действий задайте typeToConfirm: кнопка откроется, когда человек впишет это слово.", "For the most dangerous actions set typeToConfirm: the button unlocks once the person types that word."], ["В версии 0.1.0 фраза с просьбой вписать слово есть только на русском.", "In version 0.1.0 the line asking to type the word exists in Russian only."]],
+    notes: [["Для самых опасных действий задайте typeToConfirm: кнопка откроется, когда человек впишет это слово.", "For the most dangerous actions set typeToConfirm: the button unlocks once the person types that word."], ["Фраза с просьбой вписать слово пока есть только на русском.", "The line asking to type the word exists in Russian only for now."]],
   },
   {
     slug: "toast",
@@ -385,7 +385,7 @@ export const pages: ComponentPage[] = [
     lead: ["Важное рядом с содержимым: предупреждение, ошибка, пояснение. Само не исчезает.", "Something important next to the content: a warning, an error, a note. It does not disappear."],
     examples: [{ id: "callout-basic", title: ["Тона и тариф", "Tones and plan"] }],
     api: ["Callout", "PlanGate"],
-    notes: [["Подписи PlanGate в версии 0.1.0 только на русском.", "In version 0.1.0 the PlanGate wording exists in Russian only."]],
+    notes: [["Подписи PlanGate пока только на русском.", "The PlanGate wording exists in Russian only for now."]],
   },
   {
     slug: "small-parts",

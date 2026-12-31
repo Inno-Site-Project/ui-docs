@@ -9,7 +9,7 @@ export default function Example() {
         <Progress value={66} />
       </CardBody>
       <CardFooter>
-        <span className="text-muted-foreground">{t("Занято 6,6 из 10 ГБ", "6.6 of 10 GB used")}</span>
+        <span className="text-(--iu-muted-foreground)">{t("Занято 6,6 из 10 ГБ", "6.6 of 10 GB used")}</span>
       </CardFooter>
     </Card>
   );

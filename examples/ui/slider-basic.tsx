@@ -7,7 +7,7 @@ export default function Example() {
   return (
     <div className="grid max-w-md gap-3">
       <Slider value={price} onValueChange={setPrice} min={0} max={1000} step={50} aria-label={t("Цена", "Price")} />
-      <p className="text-sm text-muted-foreground">{t("Цена, тыс. сум", "Price, thousand UZS")}: {price.join(" – ")}</p>
+      <p className="text-sm text-(--iu-muted-foreground)">{t("Цена, тыс. сум", "Price, thousand UZS")}: {price.join(" – ")}</p>
     </div>
   );
 }

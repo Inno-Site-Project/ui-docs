@@ -110,7 +110,7 @@ export const pages: ComponentPage[] = [
       { id: "button-submit", title: ["Кнопка формы", "Form button"], note: ["Единственная кнопка со скруглением.", "The only button with rounded corners."] },
     ],
     api: ["Button", "SubmitButton"],
-    notes: [["Button сама не отправляет форму: её тип button. Для формы берите SubmitButton.", "Button does not submit a form, its type is button. Use SubmitButton in forms."], ["Белый текст на #ff6900 взят с innomart.uz, его контраст 2,9:1, ниже нормы WCAG AA. Нужен полный контраст: задайте --brand-foreground: #1e1e1e.", "White text on #ff6900 comes from innomart.uz. Its contrast is 2.9:1, below WCAG AA. For full contrast set --brand-foreground: #1e1e1e."]],
+    notes: [["Button сама не отправляет форму: её тип button. Для формы берите SubmitButton.", "Button does not submit a form, its type is button. Use SubmitButton in forms."], ["Белый текст на #ff6900 взят с innomart.uz, его контраст 2,9:1, ниже нормы WCAG AA. Нужен полный контраст: задайте --ic-brand-foreground: #1e1e1e.", "White text on #ff6900 comes from innomart.uz. Its contrast is 2.9:1, below WCAG AA. For full contrast set --ic-brand-foreground: #1e1e1e."]],
   },
   {
     slug: "more-link",
