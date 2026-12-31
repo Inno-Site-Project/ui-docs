@@ -17,7 +17,7 @@ export const pages: ComponentPage[] = [
     lead: ["Полоса 48px с логотипом, меню на всю ширину, темой, языком и главной кнопкой.", "A 48px bar with a logo, a full-width menu, theme, language and the main button."],
     examples: [{ id: "header-basic", title: ["Меню, тема и язык", "Menu, theme and language"], height: 420, wide: true, note: ["Наведите на «Решения». На телефоне меню уходит под кнопку слева.", "Hover “Solutions”. On a phone the menu moves under the button on the left."] }],
     api: ["Header", "HeaderButton", "HeaderAction", "ThemeMenu", "LanguagePanel"],
-    notes: [["Выбор темы и языка хранит сайт. ThemeMenu только сообщает, что выбрали: класс dark на <html> ставите вы.", "Your site stores the theme and language. ThemeMenu only reports the choice: you set the dark class on <html>."]],
+    webNotes: [["Выбор темы и языка хранит сайт. ThemeMenu только сообщает, что выбрали: класс dark на <html> ставите вы.", "Your site stores the theme and language. ThemeMenu only reports the choice: you set the dark class on <html>."]],
   },
   {
     slug: "footer",
@@ -43,7 +43,7 @@ export const pages: ComponentPage[] = [
     lead: ["Где человек сейчас и как перейти дальше по списку.", "Where the visitor is and how to move through a list."],
     examples: [{ id: "navigation-basic", title: ["Пример", "Example"] }],
     api: ["Breadcrumbs", "Pagination"],
-    notes: [["Для страниц сайта передайте hrefFor: номера станут ссылками, и их увидят поисковики.", "On a website pass hrefFor: the numbers become links that search engines can follow."]],
+    webNotes: [["Для страниц сайта передайте hrefFor: номера станут ссылками, и их увидят поисковики.", "On a website pass hrefFor: the numbers become links that search engines can follow."]],
   },
 
   {
@@ -56,7 +56,7 @@ export const pages: ComponentPage[] = [
       { id: "hero-slider", title: ["Несколько по очереди", "Several in turn"], wide: true, note: ["Меняется каждые 6 секунд и останавливается под курсором.", "Changes every 6 seconds and pauses under the pointer."] },
     ],
     api: ["Hero", "HeroSlider"],
-    notes: [["Заголовок первого экрана это h1. На странице он должен быть один.", "The hero title is an h1. Keep one per page."]],
+    webNotes: [["Заголовок первого экрана это h1. На странице он должен быть один.", "The hero title is an h1. Keep one per page."]],
   },
   {
     slug: "showcase",
@@ -110,7 +110,7 @@ export const pages: ComponentPage[] = [
       { id: "button-submit", title: ["Кнопка формы", "Form button"], note: ["Единственная кнопка со скруглением.", "The only button with rounded corners."] },
     ],
     api: ["Button", "SubmitButton"],
-    notes: [["Button сама не отправляет форму: её тип button. Для формы берите SubmitButton.", "Button does not submit a form, its type is button. Use SubmitButton in forms."], ["Белый текст на #ff6900 взят с innomart.uz, его контраст 2,9:1, ниже нормы WCAG AA. Нужен полный контраст: задайте --ic-brand-foreground: #1e1e1e.", "White text on #ff6900 comes from innomart.uz. Its contrast is 2.9:1, below WCAG AA. For full contrast set --ic-brand-foreground: #1e1e1e."]],
+    webNotes: [["Button сама не отправляет форму: её тип button. Для формы берите SubmitButton.", "Button does not submit a form, its type is button. Use SubmitButton in forms."], ["Белый текст на #ff6900 взят с innomart.uz, его контраст 2,9:1, ниже нормы WCAG AA. Нужен полный контраст: задайте --ic-brand-foreground: #1e1e1e.", "White text on #ff6900 comes from innomart.uz. Its contrast is 2.9:1, below WCAG AA. For full contrast set --ic-brand-foreground: #1e1e1e."]],
   },
   {
     slug: "more-link",
@@ -144,7 +144,7 @@ export const pages: ComponentPage[] = [
     lead: ["Field связывает подпись, поле и ошибку сам, ставить id не нужно.", "Field links the label, the input and the error by itself, no ids needed."],
     examples: [{ id: "field-basic", title: ["Пример", "Example"], height: 560 }],
     api: ["Field", "Input", "Textarea", "Select"],
-    notes: [["Select здесь принимает список options, а не дочерние option, как в InnoMart UI.", "Select takes an options list here, not option children as in InnoMart UI."]],
+    reactNotes: [["Select здесь принимает список options, а не дочерние option, как в InnoMart UI.", "Select takes an options list here, not option children as in InnoMart UI."]],
   },
   {
     slug: "choice",
@@ -170,7 +170,7 @@ export const pages: ComponentPage[] = [
     lead: ["Условия, подробности или короткая форма поверх страницы.", "Terms, details or a short form on top of the page."],
     examples: [{ id: "dialog-basic", title: ["Пример", "Example"], height: 400 }],
     api: ["Dialog", "DialogTrigger", "DialogContent", "DialogHeader", "DialogBody", "DialogFooter", "DialogClose"],
-    notes: [["DialogHeader нужен всегда: по нему окно называет экранный диктор.", "Always include DialogHeader: screen readers use it to name the window."]],
+    webNotes: [["DialogHeader нужен всегда: по нему окно называет экранный диктор.", "Always include DialogHeader: screen readers use it to name the window."]],
   },
   {
     slug: "sheet",
@@ -187,7 +187,7 @@ export const pages: ComponentPage[] = [
     lead: ["Короткое сообщение в углу, исчезает через 4,5 секунды.", "A short message in the corner that disappears after 4.5 seconds."],
     examples: [{ id: "toast-basic", title: ["Пример", "Example"], height: 220 }],
     api: ["ToastProvider"],
-    notes: [["Показать уведомление: const toast = useToast(), затем toast({ title, description, tone }).", "To show one: const toast = useToast(), then toast({ title, description, tone })."], ["ToastProvider ставят один раз вокруг приложения.", "Put ToastProvider once around the app."]],
+    webNotes: [["Показать уведомление: const toast = useToast(), затем toast({ title, description, tone }).", "To show one: const toast = useToast(), then toast({ title, description, tone })."], ["ToastProvider ставят один раз вокруг приложения.", "Put ToastProvider once around the app."]],
   },
   {
     slug: "cookie-notice",

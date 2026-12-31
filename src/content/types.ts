@@ -21,6 +21,10 @@ export type ComponentPage = {
   /** Чьи свойства показать таблицей. */
   api: string[];
   notes?: Text[];
+  /** То, что верно только для React и Vue. */
+  webNotes?: Text[];
+  /** То, что верно только для React. */
+  reactNotes?: Text[];
 };
 
 export type Group = { id: string; title: Text };

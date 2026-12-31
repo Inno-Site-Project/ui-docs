@@ -22,11 +22,7 @@ export const pages: ComponentPage[] = [
       { id: "button-states", title: ["Загрузка, запрет и ссылка", "Loading, disabled and link"], note: ["Нажмите «Сохранить»: пока идёт запрос, кнопка крутит значок и не принимает нажатия.", "Press “Save”: while the request runs, the button shows a spinner and ignores clicks."] },
     ],
     api: ["Button"],
-    notes: [
-      ["Кнопке со значком без текста нужен aria-label, иначе экранный диктор прочтёт только «кнопка».", "An icon-only button needs an aria-label, otherwise a screen reader only says “button”."],
-      ["Внутри формы кнопка отправляет её. Если отправка не нужна, поставьте type=\"button\".", "Inside a form the button submits it. If you do not want that, set type=\"button\"."],
-      ["Вид glass рассчитан на фото и видео, а dark на оранжевую обложку.", "The glass variant is made for photos and video, dark is made for the orange cover."],
-    ],
+    webNotes: [["Внутри формы кнопка отправляет её. Если отправка не нужна, поставьте type=\"button\".", "Inside a form the button submits it. If you do not want that, set type=\"button\"."], ["Вид glass рассчитан на фото и видео, а dark на оранжевую обложку.", "The glass variant is made for photos and video, dark is made for the orange cover."], ["Кнопке со значком без текста нужен aria-label, иначе экранный диктор прочтёт только «кнопка».", "An icon-only button needs an aria-label, otherwise a screen reader only says “button”."]],
   },
   {
     slug: "dropdown-menu",
@@ -50,7 +46,8 @@ export const pages: ComponentPage[] = [
       { id: "tooltip-basic", title: ["Подсказка", "Tooltip"], height: 110 },
     ],
     api: ["Popover", "PopoverTrigger", "PopoverContent", "Tooltip", "TooltipProvider"],
-    notes: [["TooltipProvider ставят один раз вокруг всего приложения.", "Put TooltipProvider once around the whole app."], ["На телефоне наведения нет: важное не прячьте в подсказку.", "There is no hover on a phone, so do not hide anything important in a tooltip."]],
+    notes: [["На телефоне наведения нет: важное не прячьте в подсказку.", "There is no hover on a phone, so do not hide anything important in a tooltip."]],
+    webNotes: [["TooltipProvider ставят один раз вокруг всего приложения.", "Put TooltipProvider once around the whole app."]],
   },
   {
     slug: "segmented",
@@ -80,7 +77,7 @@ export const pages: ComponentPage[] = [
     lead: ["Field ставит подпись, пояснение и ошибку вокруг поля и связывает подпись с ним.", "Field puts a label, a hint and an error around an input and links the label to it."],
     examples: [{ id: "field-basic", title: ["Подпись, пояснение, ошибка", "Label, hint, error"] }],
     api: ["Field", "Label"],
-    notes: [["Подпись связывается сама с Input, Textarea и InputGroup. Остальным полям дайте aria-label.", "The label is linked automatically to Input, Textarea and InputGroup. Give other controls an aria-label."], ["Красную рамку включает aria-invalid на самом поле.", "The red border comes from aria-invalid on the input itself."]],
+    webNotes: [["Подпись связывается сама с Input, Textarea и InputGroup. Остальным полям дайте aria-label.", "The label is linked automatically to Input, Textarea and InputGroup. Give other controls an aria-label."], ["Красную рамку включает aria-invalid на самом поле.", "The red border comes from aria-invalid on the input itself."]],
   },
   {
     slug: "input",
@@ -89,7 +86,7 @@ export const pages: ComponentPage[] = [
     lead: ["Обычное поле, поле с приставкой, поиск с очисткой и пароль с глазком.", "A plain input, an input with a prefix, search with a clear button and a password with an eye."],
     examples: [{ id: "input-kinds", title: ["Поиск, приставка, пароль", "Search, prefix, password"] }],
     api: ["Input", "Textarea", "InputGroup", "SearchInput", "PasswordInput"],
-    notes: [["Поле белое на сером фоне и серое на белой карточке, менять класс не нужно.", "The field is white on the grey page and grey on a white card. You do not need to switch classes."]],
+    webNotes: [["Поле белое на сером фоне и серое на белой карточке, менять класс не нужно.", "The field is white on the grey page and grey on a white card. You do not need to switch classes."]],
   },
   {
     slug: "number-phone-code",
@@ -102,7 +99,8 @@ export const pages: ComponentPage[] = [
       { id: "otp-basic", title: ["Код из SMS", "SMS code"] },
     ],
     api: ["NumberInput", "PhoneInput", "OtpInput"],
-    notes: [["Пустой NumberInput отдаёт null, а не ноль.", "An empty NumberInput returns null, not zero."], ["Код можно вставить целиком: цифры сами разойдутся по ячейкам.", "You can paste the whole code, the digits spread across the cells."]],
+    notes: [["Код можно вставить целиком: цифры сами разойдутся по ячейкам.", "You can paste the whole code, the digits spread across the cells."]],
+    webNotes: [["Пустой NumberInput отдаёт null, а не ноль.", "An empty NumberInput returns null, not zero."]],
   },
   {
     slug: "select",
@@ -114,7 +112,8 @@ export const pages: ComponentPage[] = [
       { id: "select-groups", title: ["Группы", "Groups"], height: 330 },
     ],
     api: ["Select", "SelectItem"],
-    notes: [["onChange отдаёт e.target.value, как системный select, поэтому старый код менять не нужно.", "onChange gives you e.target.value like a native select, so existing code keeps working."], ["NativeSelect остался как второе имя Select.", "NativeSelect is kept as another name for Select."], ["Если вариантов больше десяти, берите Combobox: в нём есть поиск.", "With more than ten options use Combobox, it has search."]],
+    notes: [["Если вариантов больше десяти, берите Combobox: в нём есть поиск.", "With more than ten options use Combobox, it has search."]],
+    reactNotes: [["onChange отдаёт e.target.value, как системный select, поэтому старый код менять не нужно.", "onChange gives you e.target.value like a native select, so existing code keeps working."], ["NativeSelect остался как второе имя Select.", "NativeSelect is kept as another name for Select."]],
   },
   {
     slug: "combobox",
@@ -156,7 +155,7 @@ export const pages: ComponentPage[] = [
     lead: ["Число или промежуток, когда точное значение не важно.", "A number or a range when the exact value does not matter."],
     examples: [{ id: "slider-basic", title: ["Промежуток", "Range"] }],
     api: ["Slider"],
-    notes: [["Значение всегда массив: одно число даёт одну ручку, два дают промежуток.", "The value is always an array: one number gives one handle, two numbers give a range."]],
+    webNotes: [["Значение всегда массив: одно число даёт одну ручку, два дают промежуток.", "The value is always an array: one number gives one handle, two numbers give a range."]],
   },
   {
     slug: "date",
@@ -168,7 +167,8 @@ export const pages: ComponentPage[] = [
       { id: "date-calendar", title: ["Календарь на странице", "Inline calendar"] },
     ],
     api: ["DatePicker", "TimePicker", "DateTimePicker", "Calendar"],
-    notes: [["Значения хранятся строками: 2026-12-20, 09:00 и 2026-12-20T09:00. Часовой пояс они не содержат.", "Values are strings: 2026-12-20, 09:00 and 2026-12-20T09:00. They carry no time zone."], ["Перевести их помогают parseISODate, toISODate и formatDate.", "parseISODate, toISODate and formatDate help convert them."]],
+    webNotes: [["Значения хранятся строками: 2026-12-20, 09:00 и 2026-12-20T09:00. Часовой пояс они не содержат.", "Values are strings: 2026-12-20, 09:00 and 2026-12-20T09:00. They carry no time zone."]],
+    reactNotes: [["Перевести их помогают parseISODate, toISODate и formatDate.", "parseISODate, toISODate and formatDate help convert them."]],
   },
   {
     slug: "file-drop",
@@ -188,7 +188,8 @@ export const pages: ComponentPage[] = [
     lead: ["Короткий вопрос или форма поверх страницы. Для длинной формы берите боковую панель.", "A short question or form on top of the page. For a long form use a side sheet."],
     examples: [{ id: "dialog-basic", title: ["Пример", "Example"], height: 460 }],
     api: ["Dialog", "DialogTrigger", "DialogContent", "DialogHeader", "DialogBody", "DialogFooter", "DialogClose"],
-    notes: [["Фокус остаётся внутри окна, Esc и нажатие мимо закрывают его.", "Focus stays inside the window. Esc or a click outside closes it."], ["DialogHeader нужен всегда: по нему окно называет экранный диктор.", "Always include DialogHeader: screen readers use it to name the window."]],
+    notes: [["Фокус остаётся внутри окна, Esc и нажатие мимо закрывают его.", "Focus stays inside the window. Esc or a click outside closes it."]],
+    webNotes: [["DialogHeader нужен всегда: по нему окно называет экранный диктор.", "Always include DialogHeader: screen readers use it to name the window."]],
   },
   {
     slug: "sheet",
@@ -197,7 +198,7 @@ export const pages: ComponentPage[] = [
     lead: ["Карточка заказа, настройки, длинная форма: страница остаётся видна сбоку.", "An order card, settings or a long form while the page stays visible beside it."],
     examples: [{ id: "sheet-basic", title: ["Пример", "Example"], height: 520 }],
     api: ["Sheet", "SheetTrigger", "SheetContent", "SheetHeader", "SheetBody", "SheetCard", "SheetFooter", "SheetClose"],
-    notes: [["Одна карточка внутри: SheetBody. Несколько: SheetBody plain и SheetCard на каждую.", "One card inside: SheetBody. Several: SheetBody plain with a SheetCard for each."]],
+    webNotes: [["Одна карточка внутри: SheetBody. Несколько: SheetBody plain и SheetCard на каждую.", "One card inside: SheetBody. Several: SheetBody plain with a SheetCard for each."]],
   },
   {
     slug: "confirm-dialog",
@@ -206,7 +207,8 @@ export const pages: ComponentPage[] = [
     lead: ["Спрашивает перед действием, которое нельзя вернуть.", "Asks before an action that cannot be undone."],
     examples: [{ id: "confirm-basic", title: ["Пример", "Example"], height: 380 }],
     api: ["ConfirmDialog"],
-    notes: [["Для самых опасных действий задайте typeToConfirm: кнопка откроется, когда человек впишет это слово.", "For the most dangerous actions set typeToConfirm: the button unlocks once the person types that word."], ["Фраза с просьбой вписать слово пока есть только на русском.", "The line asking to type the word exists in Russian only for now."]],
+    notes: [["Для самых опасных действий задайте typeToConfirm: кнопка откроется, когда человек впишет это слово.", "For the most dangerous actions set typeToConfirm: the button unlocks once the person types that word."]],
+    reactNotes: [["Фраза с просьбой вписать слово пока есть только на русском.", "The line asking to type the word exists in Russian only for now."]],
   },
   {
     slug: "toast",
@@ -215,7 +217,8 @@ export const pages: ComponentPage[] = [
     lead: ["Короткое сообщение в углу. Само исчезает через 4,5 секунды.", "A short message in the corner. It disappears by itself after 4.5 seconds."],
     examples: [{ id: "toast-basic", title: ["Пример", "Example"], height: 260 }],
     api: ["ToastProvider"],
-    notes: [["Показать уведомление: const toast = useToast(), затем toast({ title, description, tone, action }). Тон success, error, info или warning.", "To show one: const toast = useToast(), then toast({ title, description, tone, action }). The tone is success, error, info or warning."], ["ToastProvider ставят один раз вокруг приложения. Без него useToast ничего не покажет.", "Put ToastProvider once around the app. Without it useToast shows nothing."], ["Ошибку поля показывайте рядом с полем, а не уведомлением.", "Show a field error next to the field, not in a toast."]],
+    notes: [["Ошибку поля показывайте рядом с полем, а не уведомлением.", "Show a field error next to the field, not in a toast."]],
+    webNotes: [["Показать уведомление: const toast = useToast(), затем toast({ title, description, tone, action }). Тон success, error, info или warning.", "To show one: const toast = useToast(), then toast({ title, description, tone, action }). The tone is success, error, info or warning."], ["ToastProvider ставят один раз вокруг приложения. Без него useToast ничего не покажет.", "Put ToastProvider once around the app. Without it useToast shows nothing."]],
   },
 
   /* ---------- Данные ---------- */
@@ -332,7 +335,7 @@ export const pages: ComponentPage[] = [
     lead: ["Блок кода с кнопкой и строка, которую удобно скопировать: адрес, ключ, запись DNS.", "A code block with a button and a line that is easy to copy: an address, a key, a DNS record."],
     examples: [{ id: "code-basic", title: ["Пример", "Example"] }],
     api: ["CodeBlock", "CopyField"],
-    notes: [["После копирования появляется уведомление, для него нужен ToastProvider.", "A toast appears after copying, so ToastProvider must be present."]],
+    webNotes: [["После копирования появляется уведомление, для него нужен ToastProvider.", "A toast appears after copying, so ToastProvider must be present."]],
   },
 
   /* ---------- Части экрана ---------- */
@@ -351,7 +354,7 @@ export const pages: ComponentPage[] = [
     lead: ["Показывает первую, последнюю и соседние страницы.", "Shows the first page, the last page and the ones around you."],
     examples: [{ id: "pagination-basic", title: ["Пример", "Example"] }],
     api: ["Pagination"],
-    notes: [["onPage рисует кнопки, hrefFor ссылки. Для страниц сайта берите hrefFor: их увидят поисковики.", "onPage draws buttons, hrefFor draws links. Use hrefFor on a website so search engines can follow them."]],
+    webNotes: [["onPage рисует кнопки, hrefFor ссылки. Для страниц сайта берите hrefFor: их увидят поисковики.", "onPage draws buttons, hrefFor draws links. Use hrefFor on a website so search engines can follow them."]],
   },
   {
     slug: "stepper",
@@ -385,7 +388,7 @@ export const pages: ComponentPage[] = [
     lead: ["Важное рядом с содержимым: предупреждение, ошибка, пояснение. Само не исчезает.", "Something important next to the content: a warning, an error, a note. It does not disappear."],
     examples: [{ id: "callout-basic", title: ["Тона и тариф", "Tones and plan"] }],
     api: ["Callout", "PlanGate"],
-    notes: [["Подписи PlanGate пока только на русском.", "The PlanGate wording exists in Russian only for now."]],
+    webNotes: [["Подписи PlanGate пока только на русском.", "The PlanGate wording exists in Russian only for now."]],
   },
   {
     slug: "small-parts",
@@ -394,7 +397,7 @@ export const pages: ComponentPage[] = [
     lead: ["Мелкие детали экрана.", "Small screen details."],
     examples: [{ id: "small-basic", title: ["Клавиши и черта", "Keys and separator"] }],
     api: ["Kbd", "Separator", "StageBadge"],
-    notes: [["StageBadge служебный: он помечает разделы, которые ещё не готовы.", "StageBadge is internal: it marks sections that are not ready yet."]],
+    webNotes: [["StageBadge служебный: он помечает разделы, которые ещё не готовы.", "StageBadge is internal: it marks sections that are not ready yet."]],
   },
   {
     slug: "language-switcher",
@@ -449,7 +452,7 @@ export const pages: ComponentPage[] = [
     lead: ["Имя и телефон с проверкой номера, отправкой и ответом «скоро перезвоним».", "Name and phone with a number check, sending and a “we will call you” reply."],
     examples: [{ id: "callback-basic", title: ["Пример", "Example"], height: 420 }],
     api: ["CallbackForm"],
-    notes: [["В onSubmit приходит поле website. Человек его не видит: если оно заполнено, это бот.", "onSubmit receives a website field. People never see it, so if it is filled in, it is a bot."], ["Если onSubmit выбросит ошибку, её текст появится под формой.", "If onSubmit throws, the error text appears under the form."]],
+    webNotes: [["В onSubmit приходит поле website. Человек его не видит: если оно заполнено, это бот.", "onSubmit receives a website field. People never see it, so if it is filled in, it is a bot."], ["Если onSubmit выбросит ошибку, её текст появится под формой.", "If onSubmit throws, the error text appears under the form."]],
   },
   {
     slug: "cookie-share",
@@ -461,7 +464,7 @@ export const pages: ComponentPage[] = [
       { id: "share-basic", title: ["Поделиться", "Share"] },
     ],
     api: ["CookieBanner", "ShareButton"],
-    notes: [["Ответ посетителя хранит сайт: компонент только показывает вопрос.", "Your site stores the visitor's answer, the component only asks."]],
+    webNotes: [["Ответ посетителя хранит сайт: компонент только показывает вопрос.", "Your site stores the visitor's answer, the component only asks."]],
   },
   {
     slug: "patterns",

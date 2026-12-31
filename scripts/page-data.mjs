@@ -26,12 +26,10 @@ export function localize(source, lang) {
     .trim();
 }
 
-export function pageData(route, { platforms, snippets, pageOf, lib }) {
-  const release = json("src/generated/release.json");
-  const data = { code: {}, snippets: {}, api: {}, release };
+export function pageData(route, { platforms, snippets, nativeSnippets, pageOf, nativeApi }) {
+  const data = { code: {}, snippets: {}, api: {} };
   if (route.kind === "home" || route.kind === "missing") return data;
   const api = json("src/generated/api.json")[route.lib];
-  data.version = release[route.lib] ?? api.version;
   const example = (id) => {
     data.code[id] = {};
     for (const p of platforms) {
@@ -46,13 +44,12 @@ export function pageData(route, { platforms, snippets, pageOf, lib }) {
     for (const p of platforms) {
       const file = `api/${route.lib}/${p.id}.json`;
       if (p.id === "react" || !existsSync(file)) continue;
-      const all = json(file);
-      data.api[p.id] = Object.fromEntries(page.api.filter((n) => all[n]).map((n) => [n, all[n]]));
+      data.api[p.id] = nativeApi(route.lib, p.id, page.api, json(file));
     }
   } else {
     if (!route.slug) example(route.lib === "ui" ? "first-screen" : "first-page");
     if (route.slug === "tokens") data.tokens = json("src/generated/tokens.json")[route.lib];
-    for (const [id, s] of Object.entries(snippets(route.lib))) data.snippets[id] = paint(typeof s.code === "string" ? s.code : s.code[route.lang === "en" ? 1 : 0], s.lang);
+    for (const [id, s] of Object.entries({ ...snippets(route.lib), ...nativeSnippets(route.lib) })) data.snippets[id] = paint(typeof s.code === "string" ? s.code : s.code[route.lang === "en" ? 1 : 0], s.lang);
   }
   return data;
 }

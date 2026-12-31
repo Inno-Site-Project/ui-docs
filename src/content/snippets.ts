@@ -44,3 +44,48 @@ export function snippets(lib: LibId): Record<string, Snippet> {
     },
   };
 }
+
+/** Установка и настройка на остальных платформах. */
+export function nativeSnippets(lib: LibId): Record<string, Snippet> {
+  const corp = lib === "corporate-ui";
+  const P = corp ? "Corp" : "Inno";
+  const vue = `@innomart/${lib}-vue`;
+  const dart = corp ? "innomart_corporate_ui" : "innomart_ui";
+  const v = varPrefix[lib];
+  const group = "com.github.Inno-Site-Project.ui-compose";
+  return {
+    "vue-install": { lang: "bash", code: `npm install ${vue}` },
+    "vue-css": { lang: "ts", code: `import "${vue}/styles.css";` },
+    "vue-layer": { lang: "css", code: `@layer theme, base, innomart, components, utilities;\n@import "tailwindcss";\n@import "${vue}/styles.layer.css";` },
+    "vue-providers": {
+      lang: "vue",
+      code: corp
+        ? `<script setup lang="ts">\nimport { ToastProvider } from "${vue}";\n</script>\n\n<template>\n  <ToastProvider><RouterView /></ToastProvider>\n</template>`
+        : `<script setup lang="ts">\nimport { ToastProvider, TooltipProvider } from "${vue}";\n</script>\n\n<template>\n  <TooltipProvider>\n    <ToastProvider><RouterView /></ToastProvider>\n  </TooltipProvider>\n</template>`,
+    },
+    "vue-locale": { lang: "vue", code: `<UiLocaleProvider locale="uz"><App /></UiLocaleProvider>` },
+    "vue-link": { lang: "vue", code: `<script setup lang="ts">\nimport { RouterLink } from "vue-router";\nimport { LinkProvider } from "${vue}";\n</script>\n\n<template>\n  <LinkProvider :component="RouterLink"><App /></LinkProvider>\n</template>` },
+
+    "kotlin-repo": { lang: "kotlin", code: `// settings.gradle.kts\ndependencyResolutionManagement {\n    repositories {\n        google()\n        mavenCentral()\n        maven("https://jitpack.io") { content { includeGroup("${group}") } }\n    }\n}` },
+    "kotlin-install": { lang: "kotlin", code: `// build.gradle.kts\ndependencies {\n    implementation("${group}:${lib}:0.1.0")\n}` },
+    "kotlin-locale": { lang: "kotlin", code: `${P}Theme(locale = InnoLocale.Uz) { App() }` },
+    "kotlin-theme": { lang: "kotlin", code: `${P}Theme(mode = InnoThemeMode.Dark) { App() }` },
+    "kotlin-toast": { lang: "kotlin", code: [`${P}Theme {\n    ${P}ToastProvider { App() }\n}\n\n// В любом компоненте внутри\nval toast = Local${P}Toast.current\n${P}Button("Сохранить") { toast.show("Сохранено") }`, `${P}Theme {\n    ${P}ToastProvider { App() }\n}\n\n// In any component inside\nval toast = Local${P}Toast.current\n${P}Button("Save") { toast.show("Saved") }`] },
+    "kotlin-brand": { lang: "kotlin", code: `${P}Theme(light = ${P}Colors.Light.copy(brand = Color(0xFF087050))) { App() }` },
+    "kotlin-color": { lang: "kotlin", code: `Box(Modifier.background(${P}Theme.colors.brand))` },
+
+    "swift-install": { lang: "swift", code: `dependencies: [.package(url: "https://github.com/Inno-Site-Project/ui-swift", from: "0.1.0")],\ntargets: [\n    .target(name: "App", dependencies: [.product(name: "${corp ? "InnomartCorporateUI" : "InnomartUI"}", package: "ui-swift")])\n]` },
+    "swift-locale": { lang: "swift", code: `${P}Theme(locale: .uz) { AppView() }` },
+    "swift-theme": { lang: "swift", code: `${P}Theme(mode: .dark) { AppView() }` },
+    "swift-toast": { lang: "swift", code: [`@Environment(\\.innoToast) private var toast\n\n${P}Button("Сохранить") { toast.show("Сохранено") }`, `@Environment(\\.innoToast) private var toast\n\n${P}Button("Save") { toast.show("Saved") }`] },
+    "swift-brand": { lang: "swift", code: `var colors: ${P}Colors {\n    var colors = ${P}Colors.light\n    colors.brand = Color(red: 0.03, green: 0.44, blue: 0.31)\n    return colors\n}\n\n${P}Theme(light: colors) { AppView() }` },
+    "swift-color": { lang: "swift", code: `@Environment(\\.${corp ? "corp" : "inno"}) private var theme\n\nRectangle().fill(theme.colors.brand)` },
+
+    "flutter-install": { lang: "bash", code: `flutter pub add ${dart}` },
+    "flutter-locale": { lang: "dart", code: `${P}Theme(locale: InnoLocale.uz, child: child)` },
+    "flutter-theme": { lang: "dart", code: `${P}Theme(mode: InnoThemeMode.dark, child: child)` },
+    "flutter-toast": { lang: "dart", code: [`MaterialApp(\n  builder: (context, child) => ${P}Theme(child: ${P}ToastProvider(child: child!)),\n  home: const HomePage(),\n)\n\n// На любом экране\ncontext.${corp ? "corpToast" : "toast"}('Сохранено');`, `MaterialApp(\n  builder: (context, child) => ${P}Theme(child: ${P}ToastProvider(child: child!)),\n  home: const HomePage(),\n)\n\n// On any screen\ncontext.${corp ? "corpToast" : "toast"}('Saved');`] },
+    "flutter-brand": { lang: "dart", code: `${P}Theme(\n  data: ${P}ThemeData(colors: ${P}Colors.light.copyWith(brand: const Color(0xFF087050))),\n  child: child,\n)` },
+    "flutter-color": { lang: "dart", code: `ColoredBox(color: context.${corp ? "corp" : "inno"}.colors.brand)` },
+  };
+}

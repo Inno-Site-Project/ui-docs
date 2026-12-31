@@ -7,14 +7,12 @@ import { pick, url, type Route } from "./routes";
 import { Shell } from "./Shell";
 
 export type Code = { html: string; text: string };
-export type ApiProp = { name: string; type: string; required?: boolean; def?: string; about?: [string, string] };
+export type ApiProp = { name: string; type: string; required?: boolean; def?: string; about?: [string, string]; values?: string[] };
 export type ApiEntry = { props: ApiProp[]; base?: string; types?: Record<string, string> };
 export type PageData = {
   code: Record<string, Partial<Record<string, Code>>>;
   snippets: Record<string, Code>;
   api: Partial<Record<string, Record<string, ApiEntry>>>;
-  release: Record<string, string | null>;
-  version?: string;
   tokens?: { light: Record<string, string>; dark: Record<string, string> };
 };
 

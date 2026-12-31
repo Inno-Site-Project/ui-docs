@@ -1,7 +1,7 @@
 import { cn } from "@innomart/ui";
 import * as React from "react";
-import type { ExampleRef, LibId } from "../content/types";
-import { platforms, type Platform } from "../content/platforms";
+import type { ExampleRef, LibId, Text } from "../content/types";
+import { isReleased, platforms, type Platform, type PlatformInfo } from "../content/platforms";
 import type { Code } from "./App";
 import { Check, Clock, Copy, ExternalLink, Monitor, Smartphone } from "./icons";
 import { useLang, useSay } from "./lang";
@@ -58,6 +58,8 @@ export function choosePlatform(id: Platform) {
 }
 export const usePlatform = () => React.useSyncExternalStore(subscribe, () => chosen, () => "react" as Platform);
 
+const soon = (p: PlatformInfo, say: (t: Text) => string) => say([`Ещё нет в ${p.registry}`, `Not on ${p.registry} yet`]);
+
 export function PlatformTabs({ dark, label }: { dark?: boolean; label: string }) {
   const now = usePlatform();
   const say = useSay();
@@ -69,7 +71,7 @@ export function PlatformTabs({ dark, label }: { dark?: boolean; label: string })
           type="button"
           role="tab"
           aria-selected={p.id === now}
-          title={p.status === "progress" ? say(["В работе", "In progress"]) : undefined}
+          title={isReleased(p.id) ? undefined : soon(p, say)}
           onClick={() => choosePlatform(p.id)}
           onKeyDown={(e) => {
             const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -85,7 +87,7 @@ export function PlatformTabs({ dark, label }: { dark?: boolean; label: string })
           )}
         >
           {p.name}
-          {p.status === "progress" && <Clock className="size-3.5 opacity-70" aria-label={say(["в работе", "in progress"])} />}
+          {!isReleased(p.id) && <Clock className="size-3.5 opacity-70" aria-label={soon(p, say)} />}
         </button>
       ))}
     </div>
@@ -160,9 +162,7 @@ export function ExampleBlock({ lib, example, code, heading = true }: { lib: LibI
           <div className="code max-h-[460px] overflow-y-auto scrollbar-thin" dangerouslySetInnerHTML={{ __html: shown.html }} />
         ) : (
           <p className="px-6 py-7 text-[15px] text-white/75">
-            {platform.status === "progress"
-              ? say([`Библиотека для ${platform.name} пока в работе. Код появится здесь, когда она выйдет.`, `The ${platform.name} library is still in progress. The code will appear here once it is released.`])
-              : say([`Примера для ${platform.name} пока нет.`, `There is no ${platform.name} example yet.`])}
+            {say([`На ${platform.name} такого компонента нет.`, `${platform.name} has no such component.`])}
           </p>
         )}
       </div>

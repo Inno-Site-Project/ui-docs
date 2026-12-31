@@ -1,5 +1,5 @@
 import { Badge, Button, Cover, SettingRow, Card, CardBody, CardHeader } from "@innomart/ui";
-import { platforms } from "../content/platforms";
+import { isReleased, platforms } from "../content/platforms";
 import type { LibId, Text } from "../content/types";
 import { previewUrl } from "./Code";
 import { useLang, useSay } from "./lang";
@@ -48,7 +48,7 @@ export function Home() {
         <CardBody>
           {platforms.map((p) => (
             <SettingRow key={p.id} title={p.name} description={say(p.about)}>
-              <Badge tone={p.status === "ready" ? "success" : "warning"}>{p.status === "ready" ? say(["Готово", "Ready"]) : say(["В работе", "In progress"])}</Badge>
+              <Badge tone={isReleased(p.id) ? "success" : "warning"}>{isReleased(p.id) ? say(["Можно ставить", "Available"]) : say([`Скоро в ${p.registry}`, `Coming to ${p.registry}`])}</Badge>
             </SettingRow>
           ))}
         </CardBody>

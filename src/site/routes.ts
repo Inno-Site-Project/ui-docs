@@ -19,7 +19,7 @@ export type Route =
 export const guides: { slug: "" | "tokens" | "setup"; title: Text }[] = [
   { slug: "", title: ["Установка", "Installation"] },
   { slug: "tokens", title: ["Цвета и шрифты", "Colours and fonts"] },
-  { slug: "setup", title: ["Язык, тема, роутер", "Language, theme, router"] },
+  { slug: "setup", title: ["Язык, тема, переходы", "Language, theme, navigation"] },
 ];
 
 export const base = import.meta.env.BASE_URL;
