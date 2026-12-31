@@ -666,8 +666,9 @@
    },
    {
     "name": "in",
-    "type": "ClosedRange<Double> = 0...100",
-    "required": true
+    "type": "ClosedRange<Double>",
+    "required": false,
+    "def": "0...100"
    },
    {
     "name": "step",
@@ -693,8 +694,9 @@
    },
    {
     "name": "in",
-    "type": "ClosedRange<Double> = 0...100",
-    "required": true
+    "type": "ClosedRange<Double>",
+    "required": false,
+    "def": "0...100"
    },
    {
     "name": "step",
@@ -1496,8 +1498,9 @@
    },
    {
     "name": "initial",
-    "type": "Set<Int> = []",
-    "required": true
+    "type": "Set<Int>",
+    "required": false,
+    "def": "[]"
    }
   ]
  },
@@ -2031,8 +2034,9 @@
    },
    {
     "name": "in",
-    "type": "ClosedRange<Double> = -Double.greatestFiniteMagnitude...Double.greatestFiniteMagnitude",
-    "required": true
+    "type": "ClosedRange<Double>",
+    "required": false,
+    "def": "-Double.greatestFiniteMagnitude...Double.greatestFiniteMagnitude"
    },
    {
     "name": "step",

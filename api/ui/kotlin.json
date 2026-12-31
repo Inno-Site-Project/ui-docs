@@ -1975,8 +1975,9 @@
    },
    {
     "name": "initial",
-    "type": "Set<Int> = emptySet()",
-    "required": true
+    "type": "Set<Int>",
+    "required": false,
+    "def": "emptySet()"
    }
   ]
  },

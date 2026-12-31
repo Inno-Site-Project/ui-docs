@@ -162,8 +162,9 @@
    },
    {
     "name": "initial",
-    "type": "Set<Int> = []",
-    "required": true
+    "type": "Set<Int>",
+    "required": false,
+    "def": "[]"
    }
   ]
  },

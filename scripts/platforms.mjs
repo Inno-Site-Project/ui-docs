@@ -186,7 +186,7 @@ for (const [platform, s] of Object.entries(sources))
   for (const lib of ["ui", "corporate-ui"]) {
     const all = s.read(join(from, s[lib]));
     // List<Item> = emptyList(): угловая скобка перед знаком равенства мешает разбору.
-    for (const { props } of Object.values(all))
+    for (const { props = [] } of Object.values(all))
       for (const p of props) {
         const m = p.def === undefined && p.type.match(/^(.*\S) = (.+)$/s);
         if (m) Object.assign(p, { type: m[1], required: false, def: m[2] });
