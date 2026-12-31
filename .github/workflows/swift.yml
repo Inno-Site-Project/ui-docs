@@ -9,4 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: node scripts/swift-package.mjs .swift-check
-      - run: swift build --package-path .swift-check 2>&1 | grep -E "error|warning: unused|Compiling|Build" | sort -u | tail -200; exit ${PIPESTATUS[0]}
+      - run: |
+          set -o pipefail
+          swift build --package-path .swift-check 2>&1 | tee build.log | grep -E "error:|Compiling|Build" | sort -u | tail -300
