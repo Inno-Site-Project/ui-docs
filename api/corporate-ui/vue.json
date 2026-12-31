@@ -1,0 +1,1200 @@
+{
+ "Accordion": {
+  "kind": "view",
+  "props": [],
+  "base": "Reka UI"
+ },
+ "AccordionItem": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "Badge": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "tone",
+    "type": "Tone",
+    "required": false,
+    "def": "\"neutral\""
+   }
+  ]
+ },
+ "Note": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "tone",
+    "type": "\"info\" | \"success\" | \"warning\" | \"danger\" | \"brand\"",
+    "required": false,
+    "def": "\"info\""
+   },
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   }
+  ]
+ },
+ "Avatar": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "src",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "required": false
+   }
+  ]
+ },
+ "Separator": {
+  "kind": "view",
+  "props": [],
+  "base": "<hr>"
+ },
+ "Skeleton": {
+  "kind": "view",
+  "props": [],
+  "base": "<div>"
+ },
+ "Progress": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ "Button": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "variant",
+    "type": "ButtonVariant",
+    "required": false
+   },
+   {
+    "name": "size",
+    "type": "ButtonSize",
+    "required": false
+   },
+   {
+    "name": "arrow",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "asChild",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "SubmitButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "busy",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "Panel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "href",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ "Card": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "image",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "imageAlt",
+    "type": "string",
+    "required": false,
+    "def": "\"\""
+   },
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "description",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "href",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ "FeatureCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "text",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "details",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   }
+  ]
+ },
+ "CountUp": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ "Stat": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   }
+  ]
+ },
+ "LinkCards": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "2 | 3 | 4",
+    "required": false,
+    "def": "4"
+   }
+  ]
+ },
+ "LinkCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "href",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "image",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "imageAlt",
+    "type": "string",
+    "required": false,
+    "def": "\"\""
+   },
+   {
+    "name": "label",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   }
+  ]
+ },
+ "PartnerLogo": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "image",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "href",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ "PersonCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "role",
+    "type": "Content",
+    "required": false
+   },
+   {
+    "name": "photo",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ "QuoteCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "role",
+    "type": "Content",
+    "required": false
+   },
+   {
+    "name": "photo",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "rating",
+    "type": "number",
+    "required": false
+   }
+  ]
+ },
+ "CookieNotice": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "text",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "onAccept",
+    "type": "() => void",
+    "required": false
+   },
+   {
+    "name": "onDecline",
+    "type": "() => void",
+    "required": false
+   }
+  ]
+ },
+ "FooterColumn": {
+  "kind": "type",
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "links",
+    "type": "{ label: string; href: string }[]",
+    "required": true
+   }
+  ]
+ },
+ "Footer": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "logo",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "slogan",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "contacts",
+    "type": "{ icon?: Content; label: Content; href?: string }[]",
+    "required": false
+   },
+   {
+    "name": "columns",
+    "type": "FooterColumn[]",
+    "required": false
+   },
+   {
+    "name": "note",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "links",
+    "type": "{ label: string; href: string }[]",
+    "required": false
+   }
+  ]
+ },
+ "Input": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modelValue",
+    "type": "string | number | null",
+    "required": false
+   },
+   {
+    "name": "defaultValue",
+    "type": "string | number",
+    "required": false
+   }
+  ]
+ },
+ "Textarea": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modelValue",
+    "type": "string | null",
+    "required": false
+   },
+   {
+    "name": "defaultValue",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "rows",
+    "type": "number",
+    "required": false,
+    "def": "4"
+   }
+  ]
+ },
+ "Field": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "hint",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "error",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "optional",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "SelectOption": {
+  "kind": "type",
+  "props": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "Content",
+    "required": true
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "Select": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "options",
+    "type": "SelectOption[]",
+    "required": true
+   },
+   {
+    "name": "modelValue",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "defaultValue",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "placeholder",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "name",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "required",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "Checkbox": {
+  "kind": "view",
+  "props": []
+ },
+ "RadioGroup": {
+  "kind": "view",
+  "props": [],
+  "base": "Reka UI"
+ },
+ "Radio": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "Switch": {
+  "kind": "view",
+  "props": []
+ },
+ "FormCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "description",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   }
+  ]
+ },
+ "NavItem": {
+  "kind": "type",
+  "props": [
+   {
+    "name": "label",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "href",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "children",
+    "type": "{ label: string; href: string; description?: string }[]",
+    "required": false
+   }
+  ]
+ },
+ "HeaderButton": {
+  "kind": "view",
+  "props": []
+ },
+ "HeaderAction": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "href",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ "Header": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "logo",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "homeHref",
+    "type": "string",
+    "required": false,
+    "def": "\"/\""
+   },
+   {
+    "name": "nav",
+    "type": "NavItem[]",
+    "required": false
+   },
+   {
+    "name": "action",
+    "type": "{ label: Content; href: string }",
+    "required": false
+   },
+   {
+    "name": "static",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "#tools",
+    "type": "slot",
+    "required": false
+   }
+  ]
+ },
+ "ThemeMenu": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modelValue",
+    "type": "ThemeChoice",
+    "required": false,
+    "def": "\"system\""
+   }
+  ]
+ },
+ "LanguagePanel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "languages",
+    "type": "{ code: string; label: string; href: string }[]",
+    "required": true
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ "Hero": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "description",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "image",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "imageAlt",
+    "type": "string",
+    "required": false,
+    "def": "\"\""
+   },
+   {
+    "name": "plainTitle",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "tone",
+    "type": "\"plain\" | \"surface\" | \"dark\"",
+    "required": false
+   },
+   {
+    "name": "#actions",
+    "type": "slot",
+    "required": false
+   }
+  ]
+ },
+ "HeroSlider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "interval",
+    "type": "number",
+    "required": false,
+    "def": "6000"
+   }
+  ]
+ },
+ "Showcase": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "image",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "imageAlt",
+    "type": "string",
+    "required": false,
+    "def": "\"\""
+   },
+   {
+    "name": "eyebrow",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "description",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "reverse",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "tone",
+    "type": "\"dark\" | \"light\"",
+    "required": false
+   },
+   {
+    "name": "#action",
+    "type": "slot",
+    "required": false
+   }
+  ]
+ },
+ "Container": {
+  "kind": "view",
+  "props": []
+ },
+ "Section": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "tone",
+    "type": "SectionTone",
+    "required": false,
+    "def": "\"plain\""
+   }
+  ]
+ },
+ "Heading": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "level",
+    "type": "1 | 2 | 3 | 4",
+    "required": false,
+    "def": "2"
+   },
+   {
+    "name": "as",
+    "type": "string | Component",
+    "required": false
+   }
+  ]
+ },
+ "Text": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "muted",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "SectionHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "description",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "link",
+    "type": "{ label: Content; href: string }",
+    "required": false
+   },
+   {
+    "name": "level",
+    "type": "1 | 2",
+    "required": false,
+    "def": "2"
+   }
+  ]
+ },
+ "Grid": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "2 | 3 | 4 | 6",
+    "required": false,
+    "def": "3"
+   }
+  ]
+ },
+ "LinkProvider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "component",
+    "type": "LinkComponent",
+    "required": true
+   },
+   {
+    "name": "prop",
+    "type": "string",
+    "required": false,
+    "def": "\"to\""
+   }
+  ]
+ },
+ "Link": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "href",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ "UiLocaleProvider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "locale",
+    "type": "UiLocale",
+    "required": true
+   }
+  ]
+ },
+ "DropdownMenuContent": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "side",
+    "type": "Side",
+    "required": false
+   },
+   {
+    "name": "align",
+    "type": "Align",
+    "required": false,
+    "def": "\"end\""
+   },
+   {
+    "name": "sideOffset",
+    "type": "number",
+    "required": false,
+    "def": "0"
+   }
+  ]
+ },
+ "DropdownMenuItem": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "active",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "required": false
+   },
+   {
+    "name": "asChild",
+    "type": "boolean",
+    "required": false
+   }
+  ]
+ },
+ "PopoverContent": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "side",
+    "type": "Side",
+    "required": false
+   },
+   {
+    "name": "align",
+    "type": "Align",
+    "required": false,
+    "def": "\"end\""
+   },
+   {
+    "name": "sideOffset",
+    "type": "number",
+    "required": false,
+    "def": "4"
+   }
+  ]
+ },
+ "Tooltip": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "content",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "side",
+    "type": "Side",
+    "required": false,
+    "def": "\"top\""
+   }
+  ]
+ },
+ "MoreLink": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "href",
+    "type": "string",
+    "required": true
+   }
+  ]
+ },
+ "Breadcrumbs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "{ label: string; href?: string }[]",
+    "required": true
+   }
+  ]
+ },
+ "Pagination": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "page",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "pages",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "hrefFor",
+    "type": "(page: number) => string",
+    "required": false
+   }
+  ]
+ },
+ "NewsEntry": {
+  "kind": "type",
+  "props": [
+   {
+    "name": "href",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "excerpt",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "image",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "date",
+    "type": "string",
+    "required": false
+   }
+  ]
+ },
+ "News": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "NewsEntry[]",
+    "required": true
+   },
+   {
+    "name": "more",
+    "type": "{ label: Content; href: string }",
+    "required": false
+   }
+  ]
+ },
+ "DialogContent": {
+  "kind": "view",
+  "props": []
+ },
+ "DialogHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "description",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   }
+  ]
+ },
+ "DialogBody": {
+  "kind": "view",
+  "props": [],
+  "base": "<div>"
+ },
+ "DialogFooter": {
+  "kind": "view",
+  "props": [],
+  "base": "<div>"
+ },
+ "SheetContent": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "side",
+    "type": "\"right\" | \"left\"",
+    "required": false
+   }
+  ]
+ },
+ "SheetHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   },
+   {
+    "name": "eyebrow",
+    "type": "Content",
+    "required": false,
+    "slot": true
+   }
+  ]
+ },
+ "Table": {
+  "kind": "view",
+  "props": []
+ },
+ "Th": {
+  "kind": "view",
+  "props": [],
+  "base": "<th>"
+ },
+ "Td": {
+  "kind": "view",
+  "props": [],
+  "base": "<td>"
+ },
+ "TabsList": {
+  "kind": "view",
+  "props": [],
+  "base": "Reka UI"
+ },
+ "TabsTrigger": {
+  "kind": "view",
+  "props": [],
+  "base": "Reka UI"
+ },
+ "TabsContent": {
+  "kind": "view",
+  "props": [],
+  "base": "Reka UI"
+ },
+ "ToastInput": {
+  "kind": "type",
+  "props": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "string",
+    "required": false
+   },
+   {
+    "name": "tone",
+    "type": "ToastTone",
+    "required": false
+   }
+  ]
+ },
+ "ToastProvider": {
+  "kind": "view",
+  "props": []
+ }
+}

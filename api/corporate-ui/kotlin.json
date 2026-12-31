@@ -1,0 +1,2444 @@
+{
+ "CorpTone": {
+  "kind": "enum",
+  "values": [
+   "Neutral",
+   "Brand",
+   "Soft",
+   "Dark",
+   "Success",
+   "Warning",
+   "Danger",
+   "Info"
+  ]
+ },
+ "CorpBadge": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "tone",
+    "type": "CorpTone",
+    "required": false,
+    "def": "CorpTone.Neutral"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpNoteTone": {
+  "kind": "enum",
+  "values": [
+   "Info",
+   "Success",
+   "Warning",
+   "Danger",
+   "Brand"
+  ]
+ },
+ "CorpNote": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String?",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "tone",
+    "type": "CorpNoteTone",
+    "required": false,
+    "def": "CorpNoteTone.Info"
+   },
+   {
+    "name": "content",
+    "type": "(@Composable ColumnScope.() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpAvatar": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "image",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "size",
+    "type": "Dp",
+    "required": false,
+    "def": "48.dp"
+   }
+  ]
+ },
+ "CorpSeparator": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "space",
+    "type": "Dp",
+    "required": false,
+    "def": "24.dp"
+   }
+  ]
+ },
+ "CorpSkeleton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   }
+  ]
+ },
+ "CorpProgress": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Float",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   }
+  ]
+ },
+ "CorpAccordionItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpAccordion": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpAccordionItem>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "multiple",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "initial",
+    "type": "Set<Int> = emptySet()",
+    "required": true
+   }
+  ]
+ },
+ "CorpTab": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "value",
+    "type": "T",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   }
+  ]
+ },
+ "CorpTabs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "T",
+    "required": true
+   },
+   {
+    "name": "tabs",
+    "type": "List<CorpTab<T>>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "onChange",
+    "type": "(T) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpTable": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "List<String>",
+    "required": true
+   },
+   {
+    "name": "rows",
+    "type": "Int",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "cell",
+    "type": "@Composable (row: Int, column: Int) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpButtonVariant": {
+  "kind": "enum",
+  "values": [
+   "Primary",
+   "Dark",
+   "Soft",
+   "Outline",
+   "Ghost",
+   "Danger",
+   "Link"
+  ]
+ },
+ "CorpButtonSize": {
+  "kind": "enum",
+  "values": [
+   "Sm",
+   "Md",
+   "Lg"
+  ]
+ },
+ "CorpButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "variant",
+    "type": "CorpButtonVariant",
+    "required": false,
+    "def": "CorpButtonVariant.Primary"
+   },
+   {
+    "name": "size",
+    "type": "CorpButtonSize",
+    "required": false,
+    "def": "CorpButtonSize.Md"
+   },
+   {
+    "name": "icon",
+    "type": "(@Composable () -> Unit)?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "arrow",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "expand",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpIconButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "InnoIcons",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "variant",
+    "type": "CorpButtonVariant",
+    "required": false,
+    "def": "CorpButtonVariant.Primary"
+   },
+   {
+    "name": "small",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpSubmitButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "busy",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "expand",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpPanel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "padding",
+    "type": "PaddingValues",
+    "required": false,
+    "def": "PaddingValues(CorpSizes.panelPadding)"
+   },
+   {
+    "name": "onClick",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "content",
+    "type": "@Composable ColumnScope.() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "image",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "imageLabel",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onClick",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "content",
+    "type": "(@Composable ColumnScope.() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpFeatureCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "text",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "details",
+    "type": "(@Composable ColumnScope.() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpCountUp": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "style",
+    "type": "TextStyle",
+    "required": false,
+    "def": "LocalInnoTextStyle.current"
+   }
+  ]
+ },
+ "CorpStat": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpLinkCard": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "image",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpLinkCards": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpLinkCard>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "columns",
+    "type": "Int",
+    "required": false,
+    "def": "4"
+   }
+  ]
+ },
+ "CorpPartnerLogo": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "image",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onClick",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpPersonCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "role",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "photo",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpQuoteCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "role",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "photo",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "rating",
+    "type": "Int?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpContact": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onClick",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpFooterColumn": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "links",
+    "type": "List<CorpLink>",
+    "required": true
+   }
+  ]
+ },
+ "CorpFooter": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "slogan",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "contacts",
+    "type": "List<CorpContact> = emptyList()",
+    "required": true
+   },
+   {
+    "name": "columns",
+    "type": "List<CorpFooterColumn> = emptyList()",
+    "required": true
+   },
+   {
+    "name": "note",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "links",
+    "type": "List<CorpLink> = emptyList()",
+    "required": true
+   },
+   {
+    "name": "logo",
+    "type": "(@Composable () -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "error",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "lines",
+    "type": "Int",
+    "required": false,
+    "def": "1"
+   },
+   {
+    "name": "keyboardType",
+    "type": "KeyboardType",
+    "required": false,
+    "def": "KeyboardType.Unspecified"
+   },
+   {
+    "name": "imeAction",
+    "type": "ImeAction",
+    "required": false,
+    "def": "ImeAction.Unspecified"
+   },
+   {
+    "name": "contentType",
+    "type": "ContentType?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "obscure",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "transform",
+    "type": "((TextFieldValue, TextFieldValue) -> TextFieldValue)?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onSubmit",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onChange",
+    "type": "(String) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpTextarea": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "lines",
+    "type": "Int",
+    "required": false,
+    "def": "4"
+   },
+   {
+    "name": "error",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onChange",
+    "type": "(String) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpPhoneInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "error",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onSubmit",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onChange",
+    "type": "(String) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpField": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "hint",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "error",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "optional",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpOption": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "value",
+    "type": "T",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "CorpSelect": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "T?",
+    "required": true
+   },
+   {
+    "name": "options",
+    "type": "List<CorpOption<T>>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "error",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onChange",
+    "type": "(T) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpCheckbox": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onChange",
+    "type": "(Boolean) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpRadioGroup": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "T?",
+    "required": true
+   },
+   {
+    "name": "options",
+    "type": "List<CorpOption<T>>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onChange",
+    "type": "(T) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpSwitch": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onChange",
+    "type": "(Boolean) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpFormCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "content",
+    "type": "@Composable ColumnScope.() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpNavItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "children",
+    "type": "List<CorpNavItem> = emptyList()",
+    "required": true
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": false,
+    "def": "{}"
+   }
+  ]
+ },
+ "CorpHeaderButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "InnoIcons",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "logo",
+    "type": "@Composable () -> Unit",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "nav",
+    "type": "List<CorpNavItem> = emptyList()",
+    "required": true
+   },
+   {
+    "name": "onHome",
+    "type": "() -> Unit",
+    "required": false,
+    "def": "{}"
+   },
+   {
+    "name": "actionLabel",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onAction",
+    "type": "() -> Unit",
+    "required": false,
+    "def": "{}"
+   },
+   {
+    "name": "tools",
+    "type": "(@Composable () -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpThemeMenu": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "InnoThemeMode",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "onChange",
+    "type": "(InnoThemeMode) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpLanguage": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "code",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   }
+  ]
+ },
+ "CorpLanguagePanel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "languages",
+    "type": "List<CorpLanguage>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "onChange",
+    "type": "(String) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpHeroTone": {
+  "kind": "enum",
+  "values": [
+   "Plain",
+   "Surface",
+   "Dark"
+  ]
+ },
+ "CorpHero": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "image",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "imageLabel",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "gradient",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "tone",
+    "type": "CorpHeroTone",
+    "required": false,
+    "def": "CorpHeroTone.Plain"
+   },
+   {
+    "name": "actions",
+    "type": "(@Composable () -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpHeroSlider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "count",
+    "type": "Int",
+    "required": true
+   },
+   {
+    "name": "height",
+    "type": "Dp",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "interval",
+    "type": "Int",
+    "required": false,
+    "def": "CorpMotion.slide"
+   },
+   {
+    "name": "page",
+    "type": "@Composable (Int) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpShowcase": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "image",
+    "type": "Painter",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "imageLabel",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "eyebrow",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "actionLabel",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "reverse",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "dark",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onAction",
+    "type": "() -> Unit",
+    "required": false,
+    "def": "{}"
+   }
+  ]
+ },
+ "CorpContainer": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpSectionTone": {
+  "kind": "enum",
+  "values": [
+   "Plain",
+   "Surface",
+   "Brand",
+   "Dark"
+  ]
+ },
+ "CorpSection": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "tone",
+    "type": "CorpSectionTone",
+    "required": false,
+    "def": "CorpSectionTone.Plain"
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpHeading": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "level",
+    "type": "Int",
+    "required": false,
+    "def": "2"
+   },
+   {
+    "name": "color",
+    "type": "Color",
+    "required": false,
+    "def": "Color.Unspecified"
+   },
+   {
+    "name": "align",
+    "type": "TextAlign",
+    "required": false,
+    "def": "TextAlign.Unspecified"
+   }
+  ]
+ },
+ "CorpParagraph": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "muted",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpSectionHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "linkLabel",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "level",
+    "type": "Int",
+    "required": false,
+    "def": "2"
+   },
+   {
+    "name": "onLink",
+    "type": "() -> Unit",
+    "required": false,
+    "def": "{}"
+   }
+  ]
+ },
+ "CorpRows": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "Int",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "gap",
+    "type": "Dp",
+    "required": false,
+    "def": "16.dp"
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpGrid": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "columns",
+    "type": "Int",
+    "required": false,
+    "def": "3"
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpMenuItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "active",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "onSelect",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpDropdownMenu": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpMenuItem>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": "InnoAlign.End"
+   },
+   {
+    "name": "trigger",
+    "type": "@Composable (open: () -> Unit) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpPopover": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "content",
+    "type": "@Composable ColumnScope.(close: () -> Unit) -> Unit",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": "InnoAlign.End"
+   },
+   {
+    "name": "width",
+    "type": "Dp",
+    "required": false,
+    "def": "320.dp"
+   },
+   {
+    "name": "trigger",
+    "type": "@Composable (open: () -> Unit) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpTooltip": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "message",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "below",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpMoreLink": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpLink": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "onClick",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpBreadcrumbs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpLink>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   }
+  ]
+ },
+ "CorpPagination": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "page",
+    "type": "Int",
+    "required": true
+   },
+   {
+    "name": "pages",
+    "type": "Int",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "onPage",
+    "type": "(Int) -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpNewsEntry": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "excerpt",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "image",
+    "type": "Painter?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "date",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onClick",
+    "type": "() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpNews": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpNewsEntry>",
+    "required": true
+   },
+   {
+    "name": "modifier",
+    "type": "Modifier",
+    "required": false,
+    "def": "Modifier"
+   },
+   {
+    "name": "moreLabel",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "onMore",
+    "type": "(() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpDialog": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "open",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "onDismiss",
+    "type": "() -> Unit",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "dismissible",
+    "type": "Boolean",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "actions",
+    "type": "(@Composable () -> Unit)?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "content",
+    "type": "(@Composable ColumnScope.() -> Unit)?",
+    "required": false,
+    "def": "null"
+   }
+  ]
+ },
+ "CorpSheetSide": {
+  "kind": "enum",
+  "values": [
+   "Right",
+   "Left"
+  ]
+ },
+ "CorpSheet": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "open",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "onDismiss",
+    "type": "() -> Unit",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "eyebrow",
+    "type": "String?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "null"
+   },
+   {
+    "name": "side",
+    "type": "CorpSheetSide",
+    "required": false,
+    "def": "CorpSheetSide.Right"
+   },
+   {
+    "name": "content",
+    "type": "@Composable ColumnScope.() -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpText": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "close",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "choose",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "optional",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "required",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "menu",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "more",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "all",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "breadcrumbs",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "pages",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "prev",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "next",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "slide",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "slides",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "theme",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "light",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "dark",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "system",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "language",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "chooseLanguage",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "cookieTitle",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "cookieText",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "accept",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "decline",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "rating",
+    "type": "String",
+    "required": true
+   }
+  ]
+ },
+ "CorpThemeData": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "colors",
+    "type": "CorpColors",
+    "required": true
+   },
+   {
+    "name": "dark",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "locale",
+    "type": "InnoLocale",
+    "required": true
+   },
+   {
+    "name": "fonts",
+    "type": "InnoFonts",
+    "required": true
+   },
+   {
+    "name": "onSurface",
+    "type": "Boolean",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpTheme": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "mode",
+    "type": "InnoThemeMode",
+    "required": false,
+    "def": "InnoThemeMode.System"
+   },
+   {
+    "name": "locale",
+    "type": "InnoLocale",
+    "required": false,
+    "def": "InnoLocale.Ru"
+   },
+   {
+    "name": "light",
+    "type": "CorpColors",
+    "required": false,
+    "def": "CorpColors.Light"
+   },
+   {
+    "name": "dark",
+    "type": "CorpColors",
+    "required": false,
+    "def": "CorpColors.Dark"
+   },
+   {
+    "name": "fonts",
+    "type": "InnoFonts",
+    "required": false,
+    "def": "rememberInnoFonts()"
+   },
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpDark": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpToastProvider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "content",
+    "type": "@Composable () -> Unit",
+    "required": true
+   }
+  ]
+ },
+ "CorpColors": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "brand",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandHover",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandStrong",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandDeep",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandSoft",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "background",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "foreground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "mutedForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "surface",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "surface2",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "popover",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "border",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "input",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "ring",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "overlay",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "ink",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "inkHover",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "inkForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "footer",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "footerForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "success",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "warning",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "danger",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "info",
+    "type": "Color",
+    "required": true
+   }
+  ]
+ },
+ "CorpFontSize": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "size",
+    "type": "Float",
+    "required": true
+   },
+   {
+    "name": "line",
+    "type": "Float",
+    "required": true
+   }
+  ]
+ }
+}

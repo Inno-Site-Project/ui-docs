@@ -1,0 +1,3672 @@
+{
+ "InnoBody": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "size",
+    "type": "InnoFontSize?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "weight",
+    "type": "Font.Weight?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "align",
+    "type": "TextAlignment",
+    "required": false,
+    "def": ".leading"
+   },
+   {
+    "name": "maxLines",
+    "type": "Int?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoIcon": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "InnoIcons",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "size",
+    "type": "CGFloat",
+    "required": false,
+    "def": "18"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "filled",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "strokeWidth",
+    "type": "CGFloat",
+    "required": false,
+    "def": "2"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoSpinner": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "size",
+    "type": "CGFloat",
+    "required": false,
+    "def": "20"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoPressable": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "action",
+    "type": "(() -> Void)?",
+    "required": true
+   },
+   {
+    "name": "radius",
+    "type": "CGFloat",
+    "required": false,
+    "def": "InnoRadius.md"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "selected",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "content",
+    "type": "(InnoState) -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoFlow": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "spacing",
+    "type": "CGFloat",
+    "required": false,
+    "def": "8"
+   },
+   {
+    "name": "lineSpacing",
+    "type": "CGFloat?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "alignment",
+    "type": "HorizontalAlignment",
+    "required": false,
+    "def": ".leading"
+   }
+  ]
+ },
+ "InnoPageHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "breadcrumbs",
+    "type": "[InnoCrumb]",
+    "required": false,
+    "def": "[]"
+   },
+   {
+    "name": "badge",
+    "type": "() -> Badge",
+    "required": false,
+    "def": "{ EmptyView() }"
+   },
+   {
+    "name": "actions",
+    "type": "() -> Actions",
+    "required": false,
+    "def": "{ EmptyView() }"
+   },
+   {
+    "name": "tabs",
+    "type": "() -> Tabs",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoEmptyState": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "art",
+    "type": "InnoArtKind",
+    "required": false,
+    "def": ".empty"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "action",
+    "type": "() -> Action",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoCover": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false,
+    "def": "nil",
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "actions",
+    "type": "() -> Actions",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoStatCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "delta",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "up",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "hint",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "spark",
+    "type": "[Double]?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoStatStrip": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "[InnoStatCard]",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoCopyField": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "mono",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "InnoCodeBlock": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "code",
+    "type": "String",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoStepper": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "steps",
+    "type": "[String]",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "current",
+    "type": "Int",
+    "required": true
+   }
+  ]
+ },
+ "InnoCallout": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String?",
+    "required": false,
+    "def": "nil",
+    "bare": true
+   },
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "tone",
+    "type": "InnoTone",
+    "required": false,
+    "def": ".info"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoPlanGate": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "action",
+    "type": "() -> Action",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoButtonVariant": {
+  "kind": "enum",
+  "values": [
+   "primary",
+   "brand",
+   "dark",
+   "outline",
+   "ghost",
+   "soft",
+   "danger",
+   "glass",
+   "link"
+  ]
+ },
+ "InnoButtonSize": {
+  "kind": "enum",
+  "values": [
+   "sm",
+   "md",
+   "lg",
+   "xl"
+  ]
+ },
+ "InnoButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "trailing",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "variant",
+    "type": "InnoButtonVariant",
+    "required": false,
+    "def": ".primary"
+   },
+   {
+    "name": "size",
+    "type": "InnoButtonSize",
+    "required": false,
+    "def": ".md"
+   },
+   {
+    "name": "loading",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "expand",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoIconButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "InnoIcons",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "variant",
+    "type": "InnoButtonVariant",
+    "required": false,
+    "def": ".primary"
+   },
+   {
+    "name": "size",
+    "type": "InnoButtonSize",
+    "required": false,
+    "def": ".md"
+   },
+   {
+    "name": "loading",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoCheckbox": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "isOn",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "spoken",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoRadioGroup": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<Value>",
+    "required": true
+   },
+   {
+    "name": "spacing",
+    "type": "CGFloat",
+    "required": false,
+    "def": "12"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoRadioItem": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "value",
+    "type": "some Hashable",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoRadioCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "some Hashable",
+    "required": true
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoSwitch": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "isOn",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoToggle": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "isOn",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "showLabel",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "InnoSlider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Binding<Double>",
+    "required": true
+   },
+   {
+    "name": "in",
+    "type": "ClosedRange<Double> = 0...100",
+    "required": true
+   },
+   {
+    "name": "step",
+    "type": "Double?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoRangeSlider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Binding<ClosedRange<Double>>",
+    "required": true
+   },
+   {
+    "name": "in",
+    "type": "ClosedRange<Double> = 0...100",
+    "required": true
+   },
+   {
+    "name": "step",
+    "type": "Double?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoSegment": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "value",
+    "type": "Value",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoSegmented": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<Value>",
+    "required": true
+   },
+   {
+    "name": "options",
+    "type": "[InnoSegment<Value>]",
+    "required": true
+   }
+  ]
+ },
+ "InnoColumn": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "width",
+    "type": "CGFloat?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "end",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "InnoTable": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "[InnoColumn]",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "rows",
+    "type": "Int",
+    "required": true
+   },
+   {
+    "name": "onRow",
+    "type": "((Int) -> Void)?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "cell",
+    "type": "(_ row: Int, _ column: Int) -> Cell",
+    "required": true
+   }
+  ]
+ },
+ "InnoDescription": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "value",
+    "type": "String",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoDescriptionList": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "[InnoDescription]",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoTimelineItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "time",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "tone",
+    "type": "InnoTone",
+    "required": false,
+    "def": ".neutral"
+   }
+  ]
+ },
+ "InnoTimeline": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "[InnoTimelineItem]",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoRating": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Double",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "max",
+    "type": "Int",
+    "required": false,
+    "def": "5"
+   },
+   {
+    "name": "onChange",
+    "type": "((Int) -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoSparkline": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "data",
+    "type": "[Double]",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "width",
+    "type": "CGFloat",
+    "required": false,
+    "def": "88"
+   },
+   {
+    "name": "height",
+    "type": "CGFloat",
+    "required": false,
+    "def": "32"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoBarChart": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "data",
+    "type": "[Double]",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "labels",
+    "type": "[String]?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "height",
+    "type": "CGFloat",
+    "required": false,
+    "def": "160"
+   },
+   {
+    "name": "format",
+    "type": "(Double) -> String",
+    "required": false,
+    "def": "{ formatNumber($0) }"
+   }
+  ]
+ },
+ "InnoCalendar": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<InnoDate?>",
+    "required": true
+   },
+   {
+    "name": "min",
+    "type": "InnoDate?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "max",
+    "type": "InnoDate?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "today",
+    "type": "InnoDate",
+    "required": false,
+    "def": ".today"
+   }
+  ]
+ },
+ "InnoDatePicker": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<InnoDate?>",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "min",
+    "type": "InnoDate?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "max",
+    "type": "InnoDate?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoTimePicker": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<InnoTime?>",
+    "required": true
+   },
+   {
+    "name": "step",
+    "type": "Int",
+    "required": false,
+    "def": "30"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoDateTimePicker": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<InnoDateTime?>",
+    "required": true
+   },
+   {
+    "name": "min",
+    "type": "InnoDate?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "max",
+    "type": "InnoDate?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoTone": {
+  "kind": "enum",
+  "values": [
+   "neutral",
+   "brand",
+   "success",
+   "warning",
+   "danger",
+   "info",
+   "dark",
+   "outline"
+  ]
+ },
+ "InnoBadge": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "tone",
+    "type": "InnoTone",
+    "required": false,
+    "def": ".neutral"
+   },
+   {
+    "name": "dot",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "action",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoCardHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "action",
+    "type": "() -> Action",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoCardBody": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "top",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoCardFooter": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoCardList": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoCardRow": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "separator",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "action",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoTwo": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "sub",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "lead",
+    "type": "() -> Lead",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoSettingRow": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "action",
+    "type": "() -> Action",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoAvatar": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "image",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "size",
+    "type": "CGFloat",
+    "required": false,
+    "def": "32"
+   },
+   {
+    "name": "square",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "single",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoPerson": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "image",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoAvatarGroup": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "people",
+    "type": "[InnoPerson]",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "max",
+    "type": "Int",
+    "required": false,
+    "def": "4"
+   },
+   {
+    "name": "size",
+    "type": "CGFloat",
+    "required": false,
+    "def": "32"
+   }
+  ]
+ },
+ "InnoTile": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "image",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "size",
+    "type": "CGFloat",
+    "required": false,
+    "def": "44"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoKbd": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoSeparator": {
+  "kind": "view",
+  "props": []
+ },
+ "InnoSkeleton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "radius",
+    "type": "CGFloat",
+    "required": false,
+    "def": "InnoRadius.md"
+   }
+  ]
+ },
+ "InnoProgress": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Double",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "tone",
+    "type": "InnoTone?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoStatus": {
+  "kind": "enum",
+  "values": [
+   "online",
+   "offline",
+   "degraded",
+   "pending"
+  ]
+ },
+ "InnoStatusDot": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "status",
+    "type": "InnoStatus",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoLiveStatus": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "on",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "tone",
+    "type": "InnoTone?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoAccordionItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "enabled",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoAccordion": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "[InnoAccordionItem]",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "multiple",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "initial",
+    "type": "Set<Int> = []",
+    "required": true
+   }
+  ]
+ },
+ "InnoIcons": {
+  "kind": "enum",
+  "values": [
+   "arrowRight",
+   "arrowLeft",
+   "arrowUp",
+   "arrowDown",
+   "check",
+   "chevronDown",
+   "chevronUp",
+   "chevronLeft",
+   "chevronRight",
+   "x",
+   "plus",
+   "minus",
+   "search",
+   "eye",
+   "eyeOff",
+   "star",
+   "calendarDays",
+   "clock",
+   "globe",
+   "menu",
+   "copy",
+   "lock",
+   "sparkles",
+   "circleCheck",
+   "circleX",
+   "triangleAlert",
+   "info",
+   "loaderCircle",
+   "download",
+   "fileText",
+   "share2",
+   "sun",
+   "moon",
+   "monitor",
+   "uploadCloud",
+   "ellipsis",
+   "ellipsisVertical",
+   "settings",
+   "user",
+   "users",
+   "house",
+   "shoppingBag",
+   "shoppingCart",
+   "package",
+   "creditCard",
+   "truck",
+   "mapPin",
+   "phone",
+   "mail",
+   "messageCircle",
+   "bell",
+   "heart",
+   "trash2",
+   "pencil",
+   "image",
+   "camera",
+   "filter",
+   "slidersHorizontal",
+   "logOut",
+   "logIn",
+   "externalLink",
+   "link",
+   "refreshCw",
+   "qrCode",
+   "wallet",
+   "receipt",
+   "tag",
+   "folder",
+   "building2",
+   "store",
+   "chartColumn",
+   "wifi",
+   "wifiOff",
+   "shieldCheck",
+   "keyRound",
+   "languages",
+   "play",
+   "pause",
+   "send",
+   "paperclip",
+   "mic"
+  ]
+ },
+ "InnoShadows": {
+  "kind": "enum",
+  "values": []
+ },
+ "InnoRadius": {
+  "kind": "enum",
+  "values": []
+ },
+ "InnoSizes": {
+  "kind": "enum",
+  "values": []
+ },
+ "InnoFontSize": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "size",
+    "type": "CGFloat",
+    "required": true
+   },
+   {
+    "name": "line",
+    "type": "CGFloat",
+    "required": true
+   }
+  ]
+ },
+ "InnoType": {
+  "kind": "enum",
+  "values": []
+ },
+ "InnoMotion": {
+  "kind": "enum",
+  "values": []
+ },
+ "InnoKeyboard": {
+  "kind": "enum",
+  "values": [
+   "text",
+   "name",
+   "email",
+   "phone",
+   "number",
+   "decimal",
+   "url",
+   "password",
+   "newPassword",
+   "code",
+   "search"
+  ]
+ },
+ "InnoFieldBox": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "focused",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "error",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "height",
+    "type": "CGFloat?",
+    "required": false,
+    "def": "InnoSizes.field"
+   },
+   {
+    "name": "padding",
+    "type": "EdgeInsets",
+    "required": false,
+    "def": "EdgeInsets(top: 0, leading: 14, bottom: 0, trailing: 14)"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoEditable": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "style",
+    "type": "InnoTextStyle?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "lines",
+    "type": "Int",
+    "required": false,
+    "def": "1"
+   },
+   {
+    "name": "keyboard",
+    "type": "InnoKeyboard",
+    "required": false,
+    "def": ".text"
+   },
+   {
+    "name": "secure",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "align",
+    "type": "TextAlignment",
+    "required": false,
+    "def": ".leading"
+   },
+   {
+    "name": "focus",
+    "type": "FocusState<Bool>.Binding",
+    "required": true
+   },
+   {
+    "name": "onSubmit",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "error",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "lines",
+    "type": "Int",
+    "required": false,
+    "def": "1"
+   },
+   {
+    "name": "keyboard",
+    "type": "InnoKeyboard",
+    "required": false,
+    "def": ".text"
+   },
+   {
+    "name": "secure",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "align",
+    "type": "TextAlignment",
+    "required": false,
+    "def": ".leading"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "maxLength",
+    "type": "Int",
+    "required": false,
+    "def": ".max"
+   },
+   {
+    "name": "transform",
+    "type": "((String) -> String)?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "onFocus",
+    "type": "((Bool) -> Void)?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "onSubmit",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "prefix",
+    "type": "() -> Prefix",
+    "required": false,
+    "def": "{ EmptyView() }"
+   },
+   {
+    "name": "suffix",
+    "type": "() -> Suffix",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoTextarea": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "lines",
+    "type": "Int",
+    "required": false,
+    "def": "3"
+   },
+   {
+    "name": "error",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "maxLength",
+    "type": "Int",
+    "required": false,
+    "def": ".max"
+   }
+  ]
+ },
+ "InnoInputGroup": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "prefix",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "suffix",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "keyboard",
+    "type": "InnoKeyboard",
+    "required": false,
+    "def": ".text"
+   },
+   {
+    "name": "error",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "InnoLabel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoField": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil",
+    "bare": true
+   },
+   {
+    "name": "hint",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "error",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "optional",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoPasswordInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "error",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "newPassword",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "onSubmit",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoSearchInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "onSubmit",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoPhoneInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "error",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "onSubmit",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoNumberInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "Binding<Double?>",
+    "required": true
+   },
+   {
+    "name": "in",
+    "type": "ClosedRange<Double> = -Double.greatestFiniteMagnitude...Double.greatestFiniteMagnitude",
+    "required": true
+   },
+   {
+    "name": "step",
+    "type": "Double",
+    "required": false,
+    "def": "1"
+   }
+  ]
+ },
+ "InnoOtpInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "length",
+    "type": "Int",
+    "required": false,
+    "def": "6"
+   },
+   {
+    "name": "error",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "onComplete",
+    "type": "((String) -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoDate": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "date",
+    "type": "Date",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "calendar",
+    "type": "Calendar",
+    "required": false,
+    "def": "InnoDate.gregorian"
+   }
+  ]
+ },
+ "InnoTime": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "hour",
+    "type": "Int",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "minute",
+    "type": "Int",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoDateTime": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "date",
+    "type": "InnoDate",
+    "required": true
+   },
+   {
+    "name": "time",
+    "type": "InnoTime",
+    "required": true
+   }
+  ]
+ },
+ ".innoInitials": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ ".innoPageRange": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "page",
+    "type": "Int",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "total",
+    "type": "Int",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ ".innoTimes": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "step",
+    "type": "Int",
+    "required": true
+   }
+  ]
+ },
+ ".innoFormatDate": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "date",
+    "type": "InnoDate",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "locale",
+    "type": "InnoLocale",
+    "required": true
+   }
+  ]
+ },
+ "InnoAlign": {
+  "kind": "enum",
+  "values": [
+   "start",
+   "end"
+  ]
+ },
+ "InnoMenuItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "shortcut",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "danger",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "checked",
+    "type": "Bool?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "enabled",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoDropdownMenu": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "[InnoMenuItem]",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": ".end"
+   },
+   {
+    "name": "trigger",
+    "type": "(_ open: () -> Void) -> Trigger",
+    "required": true
+   }
+  ]
+ },
+ "InnoOptionRow": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "hint",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "danger",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "selected",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "leadingCheck",
+    "type": "Bool?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "highlighted",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoPopover": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": ".end"
+   },
+   {
+    "name": "width",
+    "type": "CGFloat",
+    "required": false,
+    "def": "320"
+   },
+   {
+    "name": "content",
+    "type": "(_ close: () -> Void) -> Content",
+    "required": true
+   },
+   {
+    "name": "trigger",
+    "type": "(_ open: () -> Void) -> Trigger",
+    "required": true
+   }
+  ]
+ },
+ ".innoAnchored": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "isPresented",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": ".start"
+   },
+   {
+    "name": "matchWidth",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "width",
+    "type": "CGFloat?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "maxHeight",
+    "type": "CGFloat",
+    "required": false,
+    "def": "320"
+   },
+   {
+    "name": "gap",
+    "type": "CGFloat",
+    "required": false,
+    "def": "6"
+   },
+   {
+    "name": "sheetOnPhone",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "look",
+    "type": "(AnyView) -> Look",
+    "required": true
+   },
+   {
+    "name": "panel",
+    "type": "() -> Panel",
+    "required": true
+   }
+  ]
+ },
+ ".innoTooltip": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "message",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "below",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "panel",
+    "type": "(String) -> Panel",
+    "required": true
+   }
+  ]
+ },
+ "InnoTab": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "value",
+    "type": "Value",
+    "required": true
+   },
+   {
+    "name": "count",
+    "type": "Int?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoTabs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<Value>",
+    "required": true
+   },
+   {
+    "name": "tabs",
+    "type": "[InnoTab<Value>]",
+    "required": true
+   }
+  ]
+ },
+ "InnoSideTabs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<Value>",
+    "required": true
+   },
+   {
+    "name": "tabs",
+    "type": "[InnoTab<Value>]",
+    "required": true
+   },
+   {
+    "name": "width",
+    "type": "CGFloat",
+    "required": false,
+    "def": "240"
+   }
+  ]
+ },
+ "InnoArrowLink": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoCrumb": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "action",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoBreadcrumbs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "[InnoCrumb]",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoPagination": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "page",
+    "type": "Binding<Int>",
+    "required": true
+   },
+   {
+    "name": "total",
+    "type": "Int",
+    "required": true
+   }
+  ]
+ },
+ "InnoLanguage": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "code",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoLanguageSwitcher": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<String>",
+    "required": true
+   },
+   {
+    "name": "languages",
+    "type": "[InnoLanguage]",
+    "required": true
+   }
+  ]
+ },
+ "InnoOverlaySize": {
+  "kind": "enum",
+  "values": [
+   "sm",
+   "md",
+   "lg",
+   "xl"
+  ]
+ },
+ "InnoSheetSide": {
+  "kind": "enum",
+  "values": [
+   "right",
+   "left",
+   "bottom"
+  ]
+ },
+ "InnoSheetCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   },
+   {
+    "name": "action",
+    "type": "() -> Action",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ ".innoLayer": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "isPresented",
+    "type": "Bool",
+    "required": true
+   },
+   {
+    "name": "duration",
+    "type": "Double",
+    "required": false,
+    "def": "InnoMotion.normal"
+   },
+   {
+    "name": "layer",
+    "type": "(_ up: Bool) -> Layer",
+    "required": true
+   }
+  ]
+ },
+ ".innoOverlay": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "isPresented",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "scrim",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "duration",
+    "type": "Double",
+    "required": false,
+    "def": "InnoMotion.normal"
+   },
+   {
+    "name": "dismissible",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "content",
+    "type": "(_ up: Bool) -> Layer",
+    "required": true
+   }
+  ]
+ },
+ ".innoDialog": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "isPresented",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "size",
+    "type": "InnoOverlaySize",
+    "required": false,
+    "def": ".md"
+   },
+   {
+    "name": "dismissible",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "hideClose",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   },
+   {
+    "name": "actions",
+    "type": "() -> Actions",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ ".innoConfirmDialog": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "isPresented",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "confirmLabel",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "danger",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "typeToConfirm",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "onConfirm",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ ".innoSheet": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "isPresented",
+    "type": "Binding<Bool>",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "side",
+    "type": "InnoSheetSide",
+    "required": false,
+    "def": ".right"
+   },
+   {
+    "name": "size",
+    "type": "InnoOverlaySize",
+    "required": false,
+    "def": ".md"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   },
+   {
+    "name": "actions",
+    "type": "() -> Actions",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoPatternTone": {
+  "kind": "enum",
+  "values": [
+   "quiet",
+   "orange",
+   "dark",
+   "peach"
+  ]
+ },
+ "InnoPatternKind": {
+  "kind": "enum",
+  "values": [
+   "street",
+   "town",
+   "tiles",
+   "route",
+   "waves",
+   "sceneId",
+   "sceneCrm",
+   "sceneLegal",
+   "sceneSupport",
+   "sceneNet",
+   "sceneSite"
+  ]
+ },
+ "InnoArtKind": {
+  "kind": "enum",
+  "values": [
+   "empty",
+   "notFound",
+   "ok",
+   "offline",
+   "lock"
+  ]
+ },
+ "InnoPattern": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "kind",
+    "type": "InnoPatternKind",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "tone",
+    "type": "InnoPatternTone",
+    "required": false,
+    "def": ".quiet"
+   },
+   {
+    "name": "fit",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "alignment",
+    "type": "UnitPoint",
+    "required": false,
+    "def": ".center"
+   }
+  ]
+ },
+ "InnoArt": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "kind",
+    "type": "InnoArtKind",
+    "required": false,
+    "def": ".empty",
+    "bare": true
+   },
+   {
+    "name": "width",
+    "type": "CGFloat",
+    "required": false,
+    "def": "300"
+   }
+  ]
+ },
+ "InnoOption": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "value",
+    "type": "Value",
+    "required": true
+   },
+   {
+    "name": "hint",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "group",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "enabled",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "InnoFieldTrigger": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String?",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "open",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "chevron",
+    "type": "Bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoSelect": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<Value?>",
+    "required": true
+   },
+   {
+    "name": "options",
+    "type": "[InnoOption<Value>]",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoCombobox": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<Value?>",
+    "required": true
+   },
+   {
+    "name": "options",
+    "type": "[InnoOption<Value>]",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoChip": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onRemove",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoMultiSelect": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "selection",
+    "type": "Binding<[Value]>",
+    "required": true
+   },
+   {
+    "name": "options",
+    "type": "[InnoOption<Value>]",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoTagsInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "tags",
+    "type": "Binding<[String]>",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "max",
+    "type": "Int",
+    "required": false,
+    "def": ".max"
+   }
+  ]
+ },
+ "InnoContainer": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "maxWidth",
+    "type": "CGFloat",
+    "required": false,
+    "def": "InnoSizes.page"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoHeading": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "level",
+    "type": "Int",
+    "required": false,
+    "def": "2"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "align",
+    "type": "TextAlignment",
+    "required": false,
+    "def": ".leading"
+   }
+  ]
+ },
+ "InnoSectionHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "linkLabel",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "onLink",
+    "type": "() -> Void",
+    "required": false,
+    "def": "{}"
+   }
+  ]
+ },
+ "InnoMediaLayout": {
+  "kind": "enum",
+  "values": [
+   "vertical",
+   "horizontal",
+   "compact"
+  ]
+ },
+ "InnoMediaCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "image",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "layout",
+    "type": "InnoMediaLayout",
+    "required": false,
+    "def": ".vertical"
+   },
+   {
+    "name": "action",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": false,
+    "def": "{ EmptyView() }"
+   }
+  ]
+ },
+ "InnoNewsCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "excerpt",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "image",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "date",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "row",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoPersonCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "role",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "photo",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoReviewCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "author",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "role",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "avatar",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "rating",
+    "type": "Double?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoLogoTile": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "logo",
+    "type": "Image?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "action",
+    "type": "(() -> Void)?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoCountUp": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "style",
+    "type": "InnoTextStyle?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "duration",
+    "type": "Double",
+    "required": false,
+    "def": "InnoMotion.count"
+   }
+  ]
+ },
+ "InnoStatTile": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoQuote": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "author",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   }
+  ]
+ },
+ "InnoCheckList": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "[String]",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoFileLink": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "size",
+    "type": "Int?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "action",
+    "type": "() -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoCarousel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "count",
+    "type": "Int",
+    "required": true
+   },
+   {
+    "name": "height",
+    "type": "CGFloat",
+    "required": true
+   },
+   {
+    "name": "interval",
+    "type": "Double?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "page",
+    "type": "(Int) -> Page",
+    "required": true
+   }
+  ]
+ },
+ "InnoCallbackForm": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "submitLabel",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "successText",
+    "type": "String?",
+    "required": false,
+    "def": "nil"
+   },
+   {
+    "name": "onSubmit",
+    "type": "(_ name: String, _ phone: String) async throws -> Void",
+    "required": true
+   }
+  ]
+ },
+ "InnoLocale": {
+  "kind": "enum",
+  "values": [
+   "ru",
+   "uz",
+   "en"
+  ]
+ },
+ "InnoThemeMode": {
+  "kind": "enum",
+  "values": [
+   "light",
+   "dark",
+   "system"
+  ]
+ },
+ "InnoFontFamily": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "regular",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "medium",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "semibold",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "bold",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "lineHeight",
+    "type": "CGFloat",
+    "required": true
+   }
+  ]
+ },
+ "InnoFonts": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "body",
+    "type": "InnoFontFamily",
+    "required": true
+   },
+   {
+    "name": "title",
+    "type": "InnoFontFamily",
+    "required": true
+   }
+  ]
+ },
+ "InnoThemeData": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "colors",
+    "type": "InnoColors",
+    "required": false,
+    "def": ".light"
+   },
+   {
+    "name": "dark",
+    "type": "Bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "locale",
+    "type": "InnoLocale",
+    "required": false,
+    "def": ".ru"
+   },
+   {
+    "name": "fonts",
+    "type": "InnoFonts",
+    "required": false,
+    "def": ".standard"
+   }
+  ]
+ },
+ "InnoTheme": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "mode",
+    "type": "InnoThemeMode",
+    "required": false,
+    "def": ".system"
+   },
+   {
+    "name": "locale",
+    "type": "InnoLocale",
+    "required": false,
+    "def": ".ru"
+   },
+   {
+    "name": "light",
+    "type": "InnoColors",
+    "required": false,
+    "def": ".light"
+   },
+   {
+    "name": "dark",
+    "type": "InnoColors",
+    "required": false,
+    "def": ".dark"
+   },
+   {
+    "name": "fonts",
+    "type": "InnoFonts",
+    "required": false,
+    "def": ".standard"
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ "InnoSurface": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "onCard",
+    "type": "Bool",
+    "required": true
+   },
+   {
+    "name": "content",
+    "type": "() -> Content",
+    "required": true
+   }
+  ]
+ },
+ ".innoTheme": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "theme",
+    "type": "InnoThemeData",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ ".innoStyle": {
+  "kind": "modifier",
+  "props": [
+   {
+    "name": "style",
+    "type": "InnoTextStyle",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "InnoToastTone": {
+  "kind": "enum",
+  "values": [
+   "success",
+   "error",
+   "info",
+   "warning"
+  ]
+ }
+}

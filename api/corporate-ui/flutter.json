@@ -1,0 +1,2094 @@
+{
+ "CorpTone": {
+  "kind": "enum",
+  "values": [
+   "neutral",
+   "brand",
+   "soft",
+   "dark",
+   "success",
+   "warning",
+   "danger",
+   "info"
+  ]
+ },
+ "CorpNoteTone": {
+  "kind": "enum",
+  "values": [
+   "info",
+   "success",
+   "warning",
+   "danger",
+   "brand"
+  ]
+ },
+ "CorpBadge": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "tone",
+    "type": "CorpTone",
+    "required": false,
+    "def": "CorpTone.neutral"
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false
+   }
+  ]
+ },
+ "CorpNote": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "text",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "tone",
+    "type": "CorpNoteTone",
+    "required": false,
+    "def": "CorpNoteTone.info"
+   },
+   {
+    "name": "child",
+    "type": "Widget?",
+    "required": false
+   }
+  ]
+ },
+ "CorpAvatar": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "image",
+    "type": "ImageProvider?",
+    "required": false
+   },
+   {
+    "name": "size",
+    "type": "double",
+    "required": false,
+    "def": "48"
+   }
+  ]
+ },
+ "CorpSeparator": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "space",
+    "type": "double",
+    "required": false,
+    "def": "24"
+   }
+  ]
+ },
+ "CorpSkeleton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "width",
+    "type": "double?",
+    "required": false
+   },
+   {
+    "name": "height",
+    "type": "double",
+    "required": false,
+    "def": "16"
+   }
+  ]
+ },
+ "CorpProgress": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "double",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   }
+  ]
+ },
+ "CorpAccordionItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "CorpAccordion": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpAccordionItem>",
+    "required": true
+   },
+   {
+    "name": "multiple",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "initial",
+    "type": "Set<int>",
+    "required": false,
+    "def": "const {}"
+   }
+  ]
+ },
+ "CorpTab": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "value",
+    "type": "T",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   }
+  ]
+ },
+ "CorpTabs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "T",
+    "required": true
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<T>",
+    "required": true
+   },
+   {
+    "name": "tabs",
+    "type": "List<CorpTab<T>>",
+    "required": true
+   }
+  ]
+ },
+ "CorpTable": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "List<String>",
+    "required": true
+   },
+   {
+    "name": "rows",
+    "type": "List<List<Widget>>",
+    "required": true
+   }
+  ]
+ },
+ "CorpButtonVariant": {
+  "kind": "enum",
+  "values": [
+   "primary",
+   "dark",
+   "soft",
+   "outline",
+   "ghost",
+   "danger",
+   "link"
+  ]
+ },
+ "CorpButtonSize": {
+  "kind": "enum",
+  "values": [
+   "sm",
+   "md",
+   "lg"
+  ]
+ },
+ "CorpButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   },
+   {
+    "name": "variant",
+    "type": "CorpButtonVariant",
+    "required": false,
+    "def": "CorpButtonVariant.primary"
+   },
+   {
+    "name": "size",
+    "type": "CorpButtonSize",
+    "required": false,
+    "def": "CorpButtonSize.md"
+   },
+   {
+    "name": "icon",
+    "type": "Widget?",
+    "required": false
+   },
+   {
+    "name": "arrow",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "expand",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpIconButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "InnoIcons",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   },
+   {
+    "name": "variant",
+    "type": "CorpButtonVariant",
+    "required": false,
+    "def": "CorpButtonVariant.primary"
+   },
+   {
+    "name": "small",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpSubmitButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   },
+   {
+    "name": "busy",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "expand",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpPanel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": false
+   },
+   {
+    "name": "padding",
+    "type": "EdgeInsetsGeometry",
+    "required": false,
+    "def": "const EdgeInsets.all(CorpSizes.panelPadding)"
+   },
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "CorpCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "image",
+    "type": "ImageProvider?",
+    "required": false
+   },
+   {
+    "name": "imageLabel",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": false
+   },
+   {
+    "name": "child",
+    "type": "Widget?",
+    "required": false
+   }
+  ]
+ },
+ "CorpFeatureCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false
+   },
+   {
+    "name": "text",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "details",
+    "type": "WidgetBuilder?",
+    "required": false
+   }
+  ]
+ },
+ "CorpCountUp": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "style",
+    "type": "TextStyle?",
+    "required": false
+   }
+  ]
+ },
+ "CorpStat": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false
+   }
+  ]
+ },
+ "CorpLinkCards": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "int",
+    "required": false,
+    "def": "4"
+   },
+   {
+    "name": "children",
+    "type": "List<CorpLinkCard>",
+    "required": true
+   }
+  ]
+ },
+ "CorpLinkCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "image",
+    "type": "ImageProvider?",
+    "required": false
+   }
+  ]
+ },
+ "CorpPartnerLogo": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "image",
+    "type": "ImageProvider?",
+    "required": false
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": false
+   }
+  ]
+ },
+ "CorpPersonCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "role",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "photo",
+    "type": "ImageProvider?",
+    "required": false
+   }
+  ]
+ },
+ "CorpQuoteCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "role",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "photo",
+    "type": "ImageProvider?",
+    "required": false
+   },
+   {
+    "name": "rating",
+    "type": "int?",
+    "required": false
+   }
+  ]
+ },
+ "CorpLink": {
+  "kind": "data",
+  "record": true,
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   }
+  ]
+ },
+ "CorpFooter": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "logo",
+    "type": "Widget?",
+    "required": false
+   },
+   {
+    "name": "slogan",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "contacts",
+    "type": "List<({InnoIcons? icon, String label, VoidCallback? onPressed})>",
+    "required": false,
+    "def": "const []"
+   },
+   {
+    "name": "columns",
+    "type": "List<({String title, List<CorpLink> links})>",
+    "required": false,
+    "def": "const []"
+   },
+   {
+    "name": "note",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "links",
+    "type": "List<CorpLink>",
+    "required": false,
+    "def": "const []"
+   }
+  ]
+ },
+ "CorpInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "controller",
+    "type": "TextEditingController?",
+    "required": false
+   },
+   {
+    "name": "initialValue",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<String>?",
+    "required": false
+   },
+   {
+    "name": "onSubmitted",
+    "type": "ValueChanged<String>?",
+    "required": false
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "error",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "obscure",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "autofocus",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "lines",
+    "type": "int",
+    "required": false,
+    "def": "1"
+   },
+   {
+    "name": "keyboardType",
+    "type": "TextInputType?",
+    "required": false
+   },
+   {
+    "name": "formatters",
+    "type": "List<TextInputFormatter>?",
+    "required": false
+   },
+   {
+    "name": "autofillHints",
+    "type": "Iterable<String>?",
+    "required": false
+   },
+   {
+    "name": "focusNode",
+    "type": "FocusNode?",
+    "required": false
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "textInputAction",
+    "type": "TextInputAction?",
+    "required": false
+   }
+  ]
+ },
+ "CorpTextarea": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "controller",
+    "type": "TextEditingController?",
+    "required": false
+   },
+   {
+    "name": "initialValue",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<String>?",
+    "required": false
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "lines",
+    "type": "int",
+    "required": false,
+    "def": "4"
+   },
+   {
+    "name": "error",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "bool",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "CorpPhoneInput": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "controller",
+    "type": "TextEditingController?",
+    "required": false
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<String>?",
+    "required": false
+   },
+   {
+    "name": "error",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "enabled",
+    "type": "bool",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "CorpField": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "hint",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "error",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "optional",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "CorpOption": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "value",
+    "type": "T",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "enabled",
+    "type": "bool",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "CorpSelect": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "options",
+    "type": "List<CorpOption<T>>",
+    "required": true
+   },
+   {
+    "name": "value",
+    "type": "T?",
+    "required": true
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<T>?",
+    "required": true
+   },
+   {
+    "name": "placeholder",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "error",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpCheckbox": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "bool",
+    "required": true
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<bool>?",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false
+   }
+  ]
+ },
+ "CorpRadioGroup": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "T?",
+    "required": true
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<T>?",
+    "required": true
+   },
+   {
+    "name": "options",
+    "type": "List<CorpOption<T>>",
+    "required": true
+   }
+  ]
+ },
+ "CorpSwitch": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "bool",
+    "required": true
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<bool>?",
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "String?",
+    "required": false
+   }
+  ]
+ },
+ "CorpFormCard": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "children",
+    "type": "List<Widget>",
+    "required": true
+   }
+  ]
+ },
+ "CorpText": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "close",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "choose",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "optional",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "required",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "menu",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "more",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "all",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "breadcrumbs",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "pages",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "prev",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "next",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "slide",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "slides",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "theme",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "light",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "dark",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "system",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "language",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "chooseLanguage",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "cookieTitle",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "cookieText",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "accept",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "decline",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "rating",
+    "type": "String",
+    "required": true
+   }
+  ]
+ },
+ "CorpColors": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "brand",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandHover",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandStrong",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandDeep",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "brandSoft",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "background",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "foreground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "mutedForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "surface",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "surface2",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "popover",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "border",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "input",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "ring",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "overlay",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "ink",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "inkHover",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "inkForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "footer",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "footerForeground",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "success",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "warning",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "danger",
+    "type": "Color",
+    "required": true
+   },
+   {
+    "name": "info",
+    "type": "Color",
+    "required": true
+   }
+  ]
+ },
+ "CorpNavItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "children",
+    "type": "List<CorpNavItem>",
+    "required": false,
+    "def": "const []"
+   }
+  ]
+ },
+ "CorpHeaderButton": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "icon",
+    "type": "InnoIcons",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "label",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   }
+  ]
+ },
+ "CorpHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "logo",
+    "type": "Widget",
+    "required": true
+   },
+   {
+    "name": "onHome",
+    "type": "VoidCallback?",
+    "required": false
+   },
+   {
+    "name": "nav",
+    "type": "List<CorpNavItem>",
+    "required": false,
+    "def": "const []"
+   },
+   {
+    "name": "tools",
+    "type": "List<Widget>",
+    "required": false,
+    "def": "const []"
+   },
+   {
+    "name": "actionLabel",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "onAction",
+    "type": "VoidCallback?",
+    "required": false
+   }
+  ]
+ },
+ "CorpThemeMenu": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "value",
+    "type": "InnoThemeMode",
+    "required": true
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<InnoThemeMode>",
+    "required": true
+   }
+  ]
+ },
+ "CorpLanguagePanel": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "languages",
+    "type": "List<({String code, String label})>",
+    "required": true
+   },
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "onChanged",
+    "type": "ValueChanged<String>",
+    "required": true
+   }
+  ]
+ },
+ "CorpHeroTone": {
+  "kind": "enum",
+  "values": [
+   "plain",
+   "surface",
+   "dark"
+  ]
+ },
+ "CorpHero": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "actions",
+    "type": "List<Widget>",
+    "required": false,
+    "def": "const []"
+   },
+   {
+    "name": "image",
+    "type": "ImageProvider?",
+    "required": false
+   },
+   {
+    "name": "imageLabel",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "gradient",
+    "type": "bool",
+    "required": false,
+    "def": "true"
+   },
+   {
+    "name": "tone",
+    "type": "CorpHeroTone",
+    "required": false,
+    "def": "CorpHeroTone.plain"
+   }
+  ]
+ },
+ "CorpHeroSlider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "children",
+    "type": "List<Widget>",
+    "required": true
+   },
+   {
+    "name": "height",
+    "type": "double",
+    "required": true
+   },
+   {
+    "name": "interval",
+    "type": "Duration",
+    "required": false,
+    "def": "CorpMotion.slide"
+   }
+  ]
+ },
+ "CorpShowcase": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "image",
+    "type": "ImageProvider",
+    "required": true
+   },
+   {
+    "name": "imageLabel",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "eyebrow",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "actionLabel",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "onAction",
+    "type": "VoidCallback?",
+    "required": false
+   },
+   {
+    "name": "reverse",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "dark",
+    "type": "bool",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "CorpSectionTone": {
+  "kind": "enum",
+  "values": [
+   "plain",
+   "surface",
+   "brand",
+   "dark"
+  ]
+ },
+ "CorpContainer": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "CorpSection": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "tone",
+    "type": "CorpSectionTone",
+    "required": false,
+    "def": "CorpSectionTone.plain"
+   },
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "CorpHeading": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "level",
+    "type": "int",
+    "required": false,
+    "def": "2"
+   },
+   {
+    "name": "color",
+    "type": "Color?",
+    "required": false
+   }
+  ]
+ },
+ "CorpParagraph": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "text",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "muted",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpSectionHeader": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "linkLabel",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "onLink",
+    "type": "VoidCallback?",
+    "required": false
+   },
+   {
+    "name": "level",
+    "type": "int",
+    "required": false,
+    "def": "2"
+   }
+  ]
+ },
+ "CorpRows": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "children",
+    "type": "List<Widget>",
+    "required": true
+   },
+   {
+    "name": "gap",
+    "type": "double",
+    "required": false,
+    "def": "16"
+   }
+  ]
+ },
+ "CorpGrid": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "columns",
+    "type": "int",
+    "required": false,
+    "def": "3"
+   },
+   {
+    "name": "children",
+    "type": "List<Widget>",
+    "required": true
+   }
+  ]
+ },
+ "CorpMenuItem": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onSelected",
+    "type": "VoidCallback?",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false
+   },
+   {
+    "name": "active",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpMenuRow": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false
+   },
+   {
+    "name": "active",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "checked",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "autofocus",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpMenuList": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "children",
+    "type": "List<Widget>",
+    "required": true
+   },
+   {
+    "name": "fit",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpDropdownMenu": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpMenuItem>",
+    "required": true
+   },
+   {
+    "name": "builder",
+    "type": "Widget Function(BuildContext context, VoidCallback open)",
+    "required": true
+   },
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": "InnoAlign.end"
+   }
+  ]
+ },
+ "CorpPopover": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "content",
+    "type": "WidgetBuilder",
+    "required": true
+   },
+   {
+    "name": "builder",
+    "type": "Widget Function(BuildContext context, VoidCallback open)",
+    "required": true
+   },
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": "InnoAlign.end"
+   },
+   {
+    "name": "width",
+    "type": "double",
+    "required": false,
+    "def": "320"
+   }
+  ]
+ },
+ "CorpTooltip": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "message",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   },
+   {
+    "name": "below",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "showCorpAnchored": {
+  "kind": "function",
+  "props": [
+   {
+    "name": "anchor",
+    "type": "BuildContext",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "builder",
+    "type": "WidgetBuilder",
+    "required": true
+   },
+   {
+    "name": "align",
+    "type": "InnoAlign",
+    "required": false,
+    "def": "InnoAlign.end"
+   },
+   {
+    "name": "gap",
+    "type": "double",
+    "required": false,
+    "def": "4"
+   },
+   {
+    "name": "matchWidth",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   },
+   {
+    "name": "width",
+    "type": "double?",
+    "required": false
+   },
+   {
+    "name": "maxHeight",
+    "type": "double",
+    "required": false,
+    "def": "480"
+   }
+  ]
+ },
+ "CorpMoreLink": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "label",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   }
+  ]
+ },
+ "CorpBreadcrumbs": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<({String label, VoidCallback? onPressed})>",
+    "required": true
+   }
+  ]
+ },
+ "CorpPagination": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "page",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "pages",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "onPage",
+    "type": "ValueChanged<int>",
+    "required": true
+   }
+  ]
+ },
+ "CorpNewsEntry": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "onPressed",
+    "type": "VoidCallback?",
+    "required": true
+   },
+   {
+    "name": "excerpt",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "image",
+    "type": "ImageProvider?",
+    "required": false
+   },
+   {
+    "name": "date",
+    "type": "String?",
+    "required": false
+   }
+  ]
+ },
+ "CorpNews": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "items",
+    "type": "List<CorpNewsEntry>",
+    "required": true
+   },
+   {
+    "name": "moreLabel",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "onMore",
+    "type": "VoidCallback?",
+    "required": false
+   }
+  ]
+ },
+ "CorpSheetSide": {
+  "kind": "enum",
+  "values": [
+   "right",
+   "left"
+  ]
+ },
+ "CorpDialog": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "child",
+    "type": "Widget?",
+    "required": false
+   },
+   {
+    "name": "actions",
+    "type": "List<Widget>",
+    "required": false,
+    "def": "const []"
+   }
+  ]
+ },
+ "CorpSheet": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "eyebrow",
+    "type": "String?",
+    "required": false
+   },
+   {
+    "name": "icon",
+    "type": "InnoIcons?",
+    "required": false
+   },
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "showCorpDialog": {
+  "kind": "function",
+  "props": [
+   {
+    "name": "context",
+    "type": "BuildContext",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "builder",
+    "type": "WidgetBuilder",
+    "required": true
+   },
+   {
+    "name": "dismissible",
+    "type": "bool",
+    "required": false,
+    "def": "true"
+   }
+  ]
+ },
+ "showCorpSheet": {
+  "kind": "function",
+  "props": [
+   {
+    "name": "context",
+    "type": "BuildContext",
+    "required": true,
+    "bare": true
+   },
+   {
+    "name": "builder",
+    "type": "WidgetBuilder",
+    "required": true
+   },
+   {
+    "name": "side",
+    "type": "CorpSheetSide",
+    "required": false,
+    "def": "CorpSheetSide.right"
+   }
+  ]
+ },
+ "CorpThemeData": {
+  "kind": "data",
+  "props": [
+   {
+    "name": "colors",
+    "type": "CorpColors",
+    "required": false,
+    "def": "CorpColors.light"
+   },
+   {
+    "name": "brightness",
+    "type": "Brightness",
+    "required": false,
+    "def": "Brightness.light"
+   },
+   {
+    "name": "locale",
+    "type": "InnoLocale",
+    "required": false,
+    "def": "InnoLocale.ru"
+   },
+   {
+    "name": "onSurface",
+    "type": "bool",
+    "required": false,
+    "def": "false"
+   }
+  ]
+ },
+ "CorpTheme": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "mode",
+    "type": "InnoThemeMode",
+    "required": false,
+    "def": "InnoThemeMode.system"
+   },
+   {
+    "name": "data",
+    "type": "CorpThemeData?",
+    "required": false
+   },
+   {
+    "name": "locale",
+    "type": "InnoLocale?",
+    "required": false
+   },
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "CorpDark": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ },
+ "CorpToastTone": {
+  "kind": "enum",
+  "values": [
+   "success",
+   "error",
+   "info",
+   "warning"
+  ]
+ },
+ "CorpToastProvider": {
+  "kind": "view",
+  "props": [
+   {
+    "name": "child",
+    "type": "Widget",
+    "required": true
+   }
+  ]
+ }
+}
