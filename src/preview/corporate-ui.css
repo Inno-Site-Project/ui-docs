@@ -1,0 +1,13 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "@innomart/corporate-ui/styles/tokens.css";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/unbounded";
+@source "../../node_modules/@innomart/corporate-ui/src";
+@source "../../examples/corporate-ui";
+@source "./";
+
+:root {
+  --font-ui: "Onest Variable";
+  --font-title: "Unbounded Variable";
+}

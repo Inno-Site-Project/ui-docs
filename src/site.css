@@ -1,0 +1,27 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "@innomart/ui/styles/tokens.css";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/unbounded";
+@source "../node_modules/@innomart/ui/src";
+@source "./site";
+
+:root {
+  --font-ui: "Onest Variable";
+  --font-title: "Unbounded Variable";
+}
+html {
+  scroll-padding-top: 96px;
+}
+.code pre {
+  background: transparent !important;
+  padding: 20px 24px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: #45454e transparent;
+}
+.code code {
+  font-family: var(--font-mono);
+}
